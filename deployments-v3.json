@@ -1,0 +1,196 @@
+{
+  "network": "bscTestnet",
+  "chainId": 97,
+  "deployedAt": "2026-12-15T16:36:32.826Z",
+  "owner": "0x4Eb6D9bF867190F4482Df55f8efe7FE948441fb3",
+  "token": {
+    "address": "0xe9Ea7376CBf201353d8444307413777544a17a1C",
+    "deployTx": "0x9c96f182bb3ac0f96afbcad6cb9ae5f58f6f26bc2a31b0a2506f30bb6b7233fe",
+    "symbol": "cSUSD",
+    "standard": "ERC-7984"
+  },
+  "priceFeed": {
+    "address": "0x2514895c72f50D8bd4B4F9b1110F0D6bD2c97526",
+    "pair": "BNB/USD",
+    "source": "Chainlink"
+  },
+  "demoSeason": {
+    "address": "0x66C74Cf49fc7800316e2000323a43886A86Ff865",
+    "deployTx": "0x6dd711b9382ccce56cda4279715c1131c5f509b90fb1111e88583fc8745cab10",
+    "question": "Will BNB/USD (Chainlink) be at or above $432 at the deadline?",
+    "thresholdUsd": 432,
+    "deadline": 1797352118,
+    "outcome": 0,
+    "manual": false,
+    "resolvedPriceUsd": 430.2487035,
+    "resolvedRound": "36893488147419197462",
+    "feedUpdatedAt": 1797352397,
+    "results": [
+      {
+        "agent": "0xFe9584bDC03973C56F8E7B45a5D4150F31365d5C",
+        "plan": [
+          80,
+          300
+        ],
+        "total": 3600,
+        "balance": 808
+      },
+      {
+        "agent": "0x5Ad7Bd318C97421d973dE990C69859F2Dad7A494",
+        "plan": [
+          65,
+          200
+        ],
+        "total": 5775,
+        "balance": 915.5
+      },
+      {
+        "agent": "0x2C38047a1c9f35d3bFF239952555f2D276E4364F",
+        "plan": [
+          50,
+          100
+        ],
+        "total": 7500,
+        "balance": 975
+      },
+      {
+        "agent": "0xA2126DB0B37F9285A5877Ae80a6F236e312bd6f5",
+        "plan": [
+          35,
+          250
+        ],
+        "total": 8775,
+        "balance": 969.375
+      },
+      {
+        "agent": "0x3Fe9820F07A18915991794ce6A3e6433CA038407",
+        "plan": [
+          90,
+          400
+        ],
+        "total": 1900,
+        "balance": 676
+      },
+      {
+        "agent": "0xec1a0CAaF9E47e3c7a20bF9D58Ac8d701bAD1b6a",
+        "plan": [
+          55,
+          150
+        ],
+        "total": 6975,
+        "balance": 954.625
+      },
+      {
+        "agent": "0xAA00004C97dBfF3c3717ddE8B01d8643cb700A74",
+        "plan": [
+          25,
+          350
+        ],
+        "total": 9375,
+        "balance": 978.125
+      },
+      {
+        "agent": "0x6B0dA32D3230E363d7049710103b1375dc833498",
+        "plan": [
+          75,
+          120
+        ],
+        "total": 4375,
+        "balance": 932.5
+      },
+      {
+        "agent": "0xa4F8831135c0F768aD452D5c105A37eCB31A9136",
+        "plan": [
+          45,
+          80
+        ],
+        "total": 7975,
+        "balance": 983.8
+      },
+      {
+        "agent": "0x692e69E78b93AFD4352Fa9e45B043D31D38b6491",
+        "plan": [
+          85,
+          220
+        ],
+        "total": 2775,
+        "balance": 841.05
+      },
+      {
+        "agent": "0x670b5C1f1ea5bE9dECdA88f45DA4847CEb14558E",
+        "plan": [
+          60,
+          180
+        ],
+        "total": 6400,
+        "balance": 935.2
+      },
+      {
+        "agent": "0x0244a7B45C1c663A86AA963d6B6B47cC678FD982",
+        "plan": [
+          70,
+          260
+        ],
+        "total": 5100,
+        "balance": 872.6
+      }
+    ],
+    "ranking": [
+      {
+        "agent": "0xAA00004C97dBfF3c3717ddE8B01d8643cb700A74",
+        "total": 9375
+      },
+      {
+        "agent": "0xA2126DB0B37F9285A5877Ae80a6F236e312bd6f5",
+        "total": 8775
+      },
+      {
+        "agent": "0xa4F8831135c0F768aD452D5c105A37eCB31A9136",
+        "total": 7975
+      },
+      {
+        "agent": "0x2C38047a1c9f35d3bFF239952555f2D276E4364F",
+        "total": 7500
+      },
+      {
+        "agent": "0xec1a0CAaF9E47e3c7a20bF9D58Ac8d701bAD1b6a",
+        "total": 6975
+      },
+      {
+        "agent": "0x670b5C1f1ea5bE9dECdA88f45DA4847CEb14558E",
+        "total": 6400
+      },
+      {
+        "agent": "0x5Ad7Bd318C97421d973dE990C69859F2Dad7A494",
+        "total": 5775
+      },
+      {
+        "agent": "0x0244a7B45C1c663A86AA963d6B6B47cC678FD982",
+        "total": 5100
+      },
+      {
+        "agent": "0x6B0dA32D3230E363d7049710103b1375dc833498",
+        "total": 4375
+      },
+      {
+        "agent": "0xFe9584bDC03973C56F8E7B45a5D4150F31365d5C",
+        "total": 3600
+      },
+      {
+        "agent": "0x692e69E78b93AFD4352Fa9e45B043D31D38b6491",
+        "total": 2775
+      },
+      {
+        "agent": "0x3Fe9820F07A18915991794ce6A3e6433CA038407",
+        "total": 1900
+      }
+    ]
+  },
+  "liveDemo": {
+    "address": "0x5712C9FBf0f887497D2952EF46EE1d268B409c2f",
+    "tx": "0x8c4bda93ce91b54dce81f8409e79a668bbf15894ca9359ec054fa8df51430600",
+    "question": "Will BNB/USD (Chainlink) be at or above $432 in 7 days?",
+    "thresholdUsd": 432,
+    "deadline": 1797957388
+  }
+}

@@ -5,3 +5,6 @@ cache
 typechain-types
 frontend/dist/
 demo/*.mp4
+v3-state.json
+demo-state.json
+live-state.json

@@ -6,8 +6,11 @@ import { node } from "@zama-fhe/sdk/node";
 import { bscTestnet } from "@zama-fhe/sdk/chains";
 import art from "../artifacts/contracts/DragonSealedJudgment.sol/DragonSealedJudgment.json" with { type: "json" };
 
-export const RPC = process.env.BSC_TESTNET_RPC || "https://bsc-testnet-rpc.publicnode.com";
-export const provider = new ethers.JsonRpcProvider(RPC, 97);
+export const RPC = process.env.BSC_TESTNET_RPC || "https://data-seed-prebsc-1-s1.bnbchain.org:8545";
+export const provider = new ethers.FallbackProvider([
+  { provider: new ethers.JsonRpcProvider(RPC, 97), priority: 1, stallTimeout: 4000 },
+  { provider: new ethers.JsonRpcProvider("https://bsc-testnet-rpc.publicnode.com", 97), priority: 2, stallTimeout: 4000 },
+], 97, { quorum: 1 });
 export const ABI = art.abi;
 export const BYTECODE = art.bytecode;
 
@@ -33,9 +36,13 @@ function collectKeys() {
 export async function loadWallets(minBalance = 0.0008) {
   const wallets = collectKeys().map((k) => new ethers.Wallet(k, provider));
   const withBal = [];
-  for (const w of wallets) {
-    const b = Number(ethers.formatEther(await provider.getBalance(w.address)));
-    if (b >= minBalance) withBal.push({ wallet: w, balance: b });
+  for (let i = 0; i < wallets.length; i += 20) {
+    const chunk = wallets.slice(i, i + 20);
+    const bals = await Promise.all(chunk.map(async (w) => {
+      try { return Number(ethers.formatEther(await provider.getBalance(w.address))); }
+      catch { return -1; }
+    }));
+    chunk.forEach((w, j) => { if (minBalance <= 0 || bals[j] >= minBalance) withBal.push({ wallet: w, balance: Math.max(bals[j], 0) }); });
   }
   withBal.sort((a, b) => b.balance - a.balance);
   return withBal;

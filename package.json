@@ -1,1 +1,31 @@
-{"name":"dragon-sealed-judgment","version":"0.1.0","private":true,"scripts":{"compile":"hardhat compile","test":"hardhat test","deploy:bsc":"node scripts/deploy-plain.js"},"devDependencies":{"@fhevm/hardhat-plugin":"^0.13.0-1","@fhevm/solidity":"^0.14.9","@nomicfoundation/hardhat-ethers":"^3.1.3","@types/chai":"^5.2.3","@types/mocha":"^10.0.10","@types/node":"^26.6.12","chai":"^6.3.0","dotenv":"^18.0.10","ethers":"^6.17.0","hardhat":"^2.28.0","mocha":"^12.0.3","ts-node":"^10.9.2","typescript":"^5.9.3"},"dependencies":{"@zama-fhe/sdk":"^3.9.2"}}
+{
+  "name": "dragon-sealed-judgment",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:bsc": "node scripts/deploy-plain.js",
+    "demo:agents": "node scripts/demo-agents.mjs",
+    "build:web": "esbuild frontend/src/app.js --bundle --minify --format=iife --platform=browser --alias:node:url=./frontend/src/empty.js --alias:node:fs=./frontend/src/empty.js --alias:node:path=./frontend/src/empty.js --alias:node:crypto=./frontend/src/empty.js --outfile=frontend/dist/app.js && cp frontend/index.html frontend/dist/index.html && cp deployments.json frontend/dist/config.json"
+  },
+  "devDependencies": {
+    "@fhevm/hardhat-plugin": "^0.13.0-1",
+    "@fhevm/solidity": "^0.14.9",
+    "@nomicfoundation/hardhat-ethers": "^3.1.3",
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.12",
+    "chai": "^6.3.0",
+    "dotenv": "^18.0.10",
+    "esbuild": "^0.28.2",
+    "ethers": "^6.17.0",
+    "hardhat": "^2.28.0",
+    "mocha": "^12.0.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@zama-fhe/sdk": "^3.9.2"
+  }
+}

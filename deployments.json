@@ -1,0 +1,196 @@
+{
+  "network": "bscTestnet",
+  "chainId": 97,
+  "deployedAt": "2026-12-15T14:46:43.041Z",
+  "owner": "0xFe9584bDC03973C56F8E7B45a5D4150F31365d5C",
+  "demoSeason": {
+    "address": "0x9517CC5095A9EfD166134c8c83a0b6c5C169395b",
+    "deployTx": "0xf2f38ddba98c139cd637de794b622737f65d8ec875f188916dd9a1a64dbff8cc",
+    "events": [
+      {
+        "question": "Will the Dragon Tower season 3 collapse before it times out?",
+        "outcome": 0
+      },
+      {
+        "question": "Will BNB close above $900 this week?",
+        "outcome": 1
+      }
+    ],
+    "results": [
+      {
+        "agent": "0x4Eb6D9bF867190F4482Df55f8efe7FE948441fb3",
+        "plan": [
+          20,
+          85,
+          300
+        ],
+        "total": 19375,
+        "balance": 990
+      },
+      {
+        "agent": "0x5Ad7Bd318C97421d973dE990C69859F2Dad7A494",
+        "plan": [
+          35,
+          70,
+          200
+        ],
+        "total": 17875,
+        "balance": 978
+      },
+      {
+        "agent": "0xAA00004C97dBfF3c3717ddE8B01d8643cb700A74",
+        "plan": [
+          50,
+          55,
+          100
+        ],
+        "total": 15475,
+        "balance": 976
+      },
+      {
+        "agent": "0x6B0dA32D3230E363d7049710103b1375dc833498",
+        "plan": [
+          65,
+          40,
+          250
+        ],
+        "total": 12175,
+        "balance": 902
+      },
+      {
+        "agent": "0xa4F8831135c0F768aD452D5c105A37eCB31A9136",
+        "plan": [
+          10,
+          90,
+          400
+        ],
+        "total": 19800,
+        "balance": 996
+      },
+      {
+        "agent": "0x7b045EbA6fcaefa94a4A292E5c0DD885aaf5180E",
+        "plan": [
+          45,
+          60,
+          150
+        ],
+        "total": 16375,
+        "balance": 972
+      },
+      {
+        "agent": "0xD7C9803da44Cf1c05071fB4E2535C2664bBD0cC4",
+        "plan": [
+          80,
+          25,
+          350
+        ],
+        "total": 7975,
+        "balance": 789
+      },
+      {
+        "agent": "0x0244a7B45C1c663A86AA963d6B6B47cC678FD982",
+        "plan": [
+          30,
+          75,
+          120
+        ],
+        "total": 18475,
+        "balance": 990
+      },
+      {
+        "agent": "0x692e69E78b93AFD4352Fa9e45B043D31D38b6491",
+        "plan": [
+          55,
+          50,
+          80
+        ],
+        "total": 14475,
+        "balance": 977
+      },
+      {
+        "agent": "0x670b5C1f1ea5bE9dECdA88f45DA4847CEb14558E",
+        "plan": [
+          15,
+          65,
+          220
+        ],
+        "total": 18550,
+        "balance": 983
+      },
+      {
+        "agent": "0xA2126DB0B37F9285A5877Ae80a6F236e312bd6f5",
+        "plan": [
+          70,
+          35,
+          180
+        ],
+        "total": 15475,
+        "balance": 976
+      },
+      {
+        "agent": "0x3Fe9820F07A18915991794ce6A3e6433CA038407",
+        "plan": [
+          40,
+          80,
+          260
+        ],
+        "total": 12175,
+        "balance": 902
+      }
+    ],
+    "ranking": [
+      {
+        "agent": "0xa4F8831135c0F768aD452D5c105A37eCB31A9136",
+        "total": 19800
+      },
+      {
+        "agent": "0x4Eb6D9bF867190F4482Df55f8efe7FE948441fb3",
+        "total": 19375
+      },
+      {
+        "agent": "0x670b5C1f1ea5bE9dECdA88f45DA4847CEb14558E",
+        "total": 18550
+      },
+      {
+        "agent": "0x0244a7B45C1c663A86AA963d6B6B47cC678FD982",
+        "total": 18475
+      },
+      {
+        "agent": "0x5Ad7Bd318C97421d973dE990C69859F2Dad7A494",
+        "total": 17875
+      },
+      {
+        "agent": "0x7b045EbA6fcaefa94a4A292E5c0DD885aaf5180E",
+        "total": 16375
+      },
+      {
+        "agent": "0xAA00004C97dBfF3c3717ddE8B01d8643cb700A74",
+        "total": 15475
+      },
+      {
+        "agent": "0xA2126DB0B37F9285A5877Ae80a6F236e312bd6f5",
+        "total": 15475
+      },
+      {
+        "agent": "0x692e69E78b93AFD4352Fa9e45B043D31D38b6491",
+        "total": 14475
+      },
+      {
+        "agent": "0x6B0dA32D3230E363d7049710103b1375dc833498",
+        "total": 12175
+      },
+      {
+        "agent": "0x3Fe9820F07A18915991794ce6A3e6433CA038407",
+        "total": 12175
+      },
+      {
+        "agent": "0xD7C9803da44Cf1c05071fB4E2535C2664bBD0cC4",
+        "total": 7975
+      }
+    ]
+  },
+  "liveDemo": {
+    "address": "0x8c84C8947D2aFF722B88393a5b0C1CD1A5614554",
+    "deployTx": "0x487ff0406b1eec9241c888046fe87b250d7925438d4eaa0e45117568c224822a"
+  }
+}

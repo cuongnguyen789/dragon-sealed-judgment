@@ -4,3 +4,4 @@ cache
 .env
 typechain-types
 frontend/dist/
+demo/*.mp4

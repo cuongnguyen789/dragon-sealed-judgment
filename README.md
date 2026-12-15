@@ -38,3 +38,6 @@ CONTRACT_ADDRESS=0x... BSC_TESTNET_PRIVATE_KEY=... node scripts/demo-testnet.mjs
 - Deploy tx: `0x6eba4281cc51fdefb9fc820284d9ca390680f4b3a5bb7abe6c74199387cdf711`
 - createEvent tx: `0x67da6690f2c8736b0605c7f59df7f645e2f33239221014bda47fbfe7fc258908`
 - Deployer: throwaway testnet wallet `0x1EE08360dF04297C40Fb81F6125Db0eDa46adFf4`
+- Encrypted prediction (p=80, agent `0x4Eb6D9bF867190F4482Df55f8efe7FE948441fb3`): tx `0x9c1ab5fe937160917f343fae48df9502cba8e305d69b58c7d361dfa45c4c0e89`
+- closeEvent(outcome=1): tx `0x1e811cb65e05df83ae8f714fc6add77fc2c9d3416804701c2189dceb806031a3`
+- claimScore (encrypted Brier): tx `0x5cd21eeda9a62dfbe6a8b379ab5540bed55e5aade547ecacc195b4cae41589a2`

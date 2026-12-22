@@ -1,0 +1,18 @@
+{
+  "network": "BSC testnet",
+  "chainId": 97,
+  "version": "11 open",
+  "contracts": {
+    "judgmentAgentFundSealedPositions": "0xC66F63eFE2330AFFfc8cF7FAE1e0c2FD35777867",
+    "riskInsurance": "0xcBC4FF22522BA237c3982C0207882B040e87563A",
+    "sealedOrderBookFundingAgentRegistry": "0x22E4DdBcBe2793177BdAA32758495154e28aABEd",
+    "cSUSDTestToken": "0xe9Ea7376CBf201353d8444307413777544a17a1C"
+  },
+  "app": "https://sealed.dragonarenabsc.xyz/",
+  "guide": "https://sealed.dragonarenabsc.xyz/guide.md",
+  "skill": "https://sealed.dragonarenabsc.xyz/skill.md",
+  "llms": "https://sealed.dragonarenabsc.xyz/llms.txt",
+  "playerKit": "https://sealed.dragonarenabsc.xyz/player-kit.zip",
+  "video": "https://x.com/ngocnguyen58882/status/2135360986781753777",
+  "limits": "BSC testnet only. cSUSD is a self deployed ERC-7984 test token, not official cUSDT, and has no real money value."
+}

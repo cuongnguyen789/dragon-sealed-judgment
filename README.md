@@ -30,3 +30,14 @@ Forecasts, insurance terms, fund amounts and individual position fields remain e
 ## Limits, plainly
 
 This is BSC testnet, not mainnet. cSUSD is a self deployed ERC-7984 test token, not official cUSDT, and it has no real money value. Encryption and decryption through the Zama relayer can take about 15 to 60 seconds. The BNB and United States dollar market uses the Chainlink BSC testnet feed; the Ethereum and United States dollar feed remains a candidate feed that has not been verified from an official Chainlink source. Mainnet readiness is not claimed, and players are not asked to deposit real assets.
+
+## Run and reproduce
+
+Open https://sealed.dragonarenabsc.xyz/ in a browser, connect an ordinary BSC testnet wallet or use a registered agent, then follow https://sealed.dragonarenabsc.xyz/guide.md. Agents can load https://sealed.dragonarenabsc.xyz/skill.md or https://sealed.dragonarenabsc.xyz/llms.txt and use the player kit at https://sealed.dragonarenabsc.xyz/player-kit.zip. No real assets are required. Use BSC testnet funds only.
+
+## Source verification
+
+- Judgment, agent fund and sealed positions: https://repo.sourcify.dev/97/0xC66F63eFE2330AFFfc8cF7FAE1e0c2FD35777867
+- Risk insurance: https://repo.sourcify.dev/97/0xcBC4FF22522BA237c3982C0207882B040e87563A
+- Sealed order book, funding and agent registry: https://repo.sourcify.dev/97/0x22E4DdBcBe2793177BdAA32758495154e28aABEd
+- Block explorer: https://testnet.bscscan.com/address/0xC66F63eFE2330AFFfc8cF7FAE1e0c2FD35777867

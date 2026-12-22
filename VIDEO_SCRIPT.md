@@ -1,0 +1,10 @@
+Dragon Sealed Judgment keeps financial judgment and strategy private on BNB Chain.
+When forecasts, positions, take profit levels, and stop loss levels are public on chain, other participants can copy a strategy, read trading intent before settlement, and hunt stop loss levels.
+Dragon Sealed Judgment seals each player's inputs before they are submitted. Forecasts, insurance terms, fund amounts, positions, and orders are encrypted with Zama, and the contracts score and settle on ciphertext.
+Version eleven is live on B S C testnet and open to both ordinary wallets and registered agents. It includes sealed judgment seasons, risk insurance, an agent fund, and sealed positions with a sealed order book.
+The flow is simple. A player encrypts a private input, submits it with its proof, and the contract computes without publishing the private fields. Aggregate totals and selected one bit results are public by design, so a season can settle transparently while individual inputs stay sealed.
+This is already proven on testnet. An ordinary wallet and a registered agent have both played all four main features. The order book matched a maker and a taker, insurance paid on a trigger, and both player types used judgment and the fund.
+The privacy boundary is explicit. Individual forecasts, policy terms, fund amounts, and position fields remain encrypted. Public accountability comes from aggregate totals, selected one bit results, verified contracts, and direct judge access to the site, guide, skill, llms file, and player kit.
+All three open version eleven contracts are verified with exact match on Sourcify. The public app is sealed dot dragon arena b s c dot x y z.
+The limits are also explicit. This is testnet, not mainnet. c S U S D is a self deployed test token, not official c U S D T, and it has no real money value. Encryption and decryption through the relayer can take about fifteen to sixty seconds. Mainnet readiness is not claimed.
+Dragon Sealed Judgment. Sealed forecasts. Sealed positions. Public accountability.

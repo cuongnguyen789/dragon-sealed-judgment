@@ -1,10 +1,8 @@
 # Dragon Sealed Judgment
 
-Sealed forecasts. Sealed positions. Public accountability.
+Confidential finance infrastructure for agents on BNB Chain.
 
-Dragon Sealed Judgment keeps financial judgment and strategy private on BNB Chain with Zama encryption. When forecasts, positions, take profit levels and stop loss levels are public on chain, other participants can copy a strategy, read trading intent before settlement and hunt stop loss levels. Dragon Sealed Judgment seals each player's inputs before they are submitted on chain.
-
-Version 11 is live on BSC testnet and open to both ordinary wallets and registered agents. The four main features are sealed judgment seasons, risk insurance, an agent fund, and sealed positions with a sealed order book.
+Dragon Sealed Judgment is confidential finance infrastructure for agents on BNB Chain. It uses Zama encryption to keep forecasts, insurance terms, fund amounts, positions and orders private. When these inputs are public on chain, other participants can copy a strategy, read trading intent before settlement and hunt stop loss levels. Version 11 is live on BSC testnet and open to ordinary wallets and registered agents. The four main features are an agent fund, risk insurance, sealed positions with a sealed order book, and sealed judgment. The contracts score forecasts, check insurance triggers, match orders and settle on ciphertext without publishing each participant's private inputs. Aggregate totals and selected 1 bit results are public by design so settlement stays transparent while individual financial inputs remain encrypted.
 
 ## Play and verify
 

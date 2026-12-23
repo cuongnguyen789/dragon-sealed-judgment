@@ -1,0 +1,42 @@
+{
+  "network": "bscTestnet",
+  "chainId": 97,
+  "owner": "0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae",
+  "agent": "0xB1f4c17692AE3019749222482509C18B5E49615E",
+  "scoreOracle": "0xe661ee7219873b886890aF68745496FcF7e6a16c",
+  "tx": {
+    "tokenDeploy": "0xcff24ced55de3054e713e13da4077500e9309e107ebab2295807f824ec584723",
+    "bankDeploy": "0x4180ce794af42e5d24feeaa1b2d22e13d1d403e06df484770239f41728d7ab96",
+    "ownerFaucet": "0xcf89ac45d6164d01f9c259fbc679682f71830a4cfb4f50f163035a7d8c3527c6",
+    "agentFaucet": "0x966d43e8f03d32be9b562dfc3fd493e30346be768d851b35f1a466bc2c593c48",
+    "ownerOperator": "0xa985e417efd635dd82c92faaf0adbb33ed5fbd58e2f414bf5b3fbb28fe340890",
+    "agentOperator": "0xf2cbdc759f2738d6a195dceeee7c8cbc39ae6cf64f97d2279498a40bc44920f2",
+    "vaultDeposit": "0xf4e9c6224f3f9ae982d5d609a09c28fa3b5de89ef4c24d8446aac3385a63e07f",
+    "setMandate": "0xa462d57dddb76d7a797d9d44613e92bcb7cebf2972f89b15354c01547b0e6b05",
+    "setCredit": "0x69350a18adfce931b613653e6963882d4f7da39a52d0df85b74ffdab5044ddad",
+    "fundDraw": "0x3c29408baa418d36b4f5290e0a721ee9e82ff113e5dae0712a52b5b49206b554",
+    "insurancePremium": "0xc1016d8c7f882972446357bb5e01ee366db9dc30c028a4f94d07da71ffee954f",
+    "positionMargin": "0x652144648b5a6c9d945ac8aefac68c42a0f8550e8a459d0911a065bb448133d9",
+    "orderMargin": "0x1ff02230f01ec6688837e4ba8e9c198a1642757253290f841eb930ae3f5c251a",
+    "blockedOverLimit": "0xb49524375563dd775cf7ddc5b48bae91e92b0a0c89b6ad3efa7a0b42a38bfa8f",
+    "blockedWrongAsset": "0xe78b1f81c30d8d207660664d6ad53b29f6a35a4263a1003eff501c9af5bd9fef",
+    "blockedCumulative": "0x41ab14b68d0f7b27dd478cf89adc6d31f19e76259915c5caf9f90f325e1a9dbe",
+    "performanceFee": "0xe402d90ef51ad4e34a68d56d563fa7cd40adc631d0c792b56ad1e8667787aaeb"
+  },
+  "token": "0x7c7eCaeeb5e7AD04213c08E58facF618B286431b",
+  "bank": "0x864c62B66526CE054C59D2f9E7B68c22799da969",
+  "sourcify": {
+    "0x7c7eCaeeb5e7AD04213c08E58facF618B286431b": {
+      "verificationId": "c65e26b1-d5e3-40c7-8a3b-2e5bea208b9f",
+      "match": "exact_match",
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match"
+    },
+    "0x864c62B66526CE054C59D2f9E7B68c22799da969": {
+      "verificationId": "c48d1aa4-600c-424c-8fba-da14ccb4b4f3",
+      "match": "exact_match",
+      "creationMatch": "exact_match",
+      "runtimeMatch": "exact_match"
+    }
+  }
+}

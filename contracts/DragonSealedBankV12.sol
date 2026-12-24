@@ -3,7 +3,7 @@ pragma solidity ^0.8.24;
 import {FHE, ebool, euint32, euint64, externalEuint32, externalEuint64} from "@fhevm/solidity/lib/FHE.sol";
 import {ZamaBscConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
-/// @title Dragon Sealed Bank v12 (BSC testnet, HackQuest Zama track)
+/// @title Dragon Sealed Bank v12 (experimental, local/testnet only)
 /// @notice Confidential agent bank: sealed mandate + sealed credit profile
 /// gating fund draws, insurance, positions and orders; sealed liquidation;
 /// selective audit grants; conditional performance fee (0 when unmet).
@@ -15,13 +15,11 @@ interface IERC7984TokenV12 {
 }
 contract DragonSealedBankV12 is ZamaBscConfig {
     IERC7984TokenV12 public immutable token;
-    address public immutable scoreOracle; // judgment contract that earned the score; agents cannot self-set credit
-    address public immutable owner;
     enum Action { FundDraw, InsurancePremium, PositionMargin, OrderMargin }
     mapping(address => euint64) public lastTransferred;
     event ActionSettled(address indexed agent, Action action, bytes32 decisionHandle, bytes32 transferredHandle);
     event VaultDeposit(address indexed from, bytes32 transferredHandle);
-    constructor(address token_, address scoreOracle_) { require(token_ != address(0) && scoreOracle_ != address(0), "zero addr"); token = IERC7984TokenV12(token_); scoreOracle = scoreOracle_; owner = msg.sender; }
+    constructor(address token_) { require(token_ != address(0), "token=0"); token = IERC7984TokenV12(token_); }
     /// @notice Fund the bank vault with confidential test token. Caller must setOperator(this, until) on token first.
     function depositVault(externalEuint64 amount, bytes calldata proof) external returns (euint64) {
         euint64 amt = FHE.fromExternal(amount, proof);
@@ -33,25 +31,20 @@ contract DragonSealedBankV12 is ZamaBscConfig {
     /// @notice Real confidential-token settlement behind the sealed gate.
     /// FundDraw pays agent from vault; insurance/position/order pull margin/premium from agent.
     /// If mandate/credit check fails, encrypted 0 is transferred (no plaintext leak, no revert oracle).
-    function executeAction(address mandateOwner, Action action, externalEuint64 amount, externalEuint64 asset, bytes calldata proof) external returns (euint64) {
+    function executeAction(address owner, Action action, externalEuint64 amount, externalEuint64 asset, bytes calldata proof) external returns (euint64) {
         euint64 amt = FHE.fromExternal(amount, proof);
         euint64 ast = FHE.fromExternal(asset, proof);
-        ebool ok = _mandateOk(mandateOwner, msg.sender, amt, ast);
+        ebool ok = _mandateOk(owner, msg.sender, amt, ast);
         require(_credit[msg.sender].exists, "no credit");
         ok = FHE.and(ok, FHE.le(amt, _credit[msg.sender].fundLimit));
-        if (action == Action.FundDraw) {
-            // cumulative cap: repeated draws cannot exceed the fund limit in total
-            ok = FHE.and(ok, FHE.le(FHE.add(_fundDrawn[msg.sender], amt), _credit[msg.sender].fundLimit));
-        }
         euint64 pay = FHE.select(ok, amt, FHE.asEuint64(0));
         FHE.allowThis(ok); FHE.makePubliclyDecryptable(ok); lastDecision[msg.sender]=ok;
         FHE.allowThis(pay); FHE.allow(pay, address(token));
         euint64 moved = action == Action.FundDraw
             ? token.confidentialTransfer(msg.sender, pay)
             : token.confidentialTransferFrom(msg.sender, address(this), pay);
-        FHE.allowThis(moved); FHE.allow(moved, msg.sender); FHE.allow(moved, mandateOwner);
+        FHE.allowThis(moved); FHE.allow(moved, msg.sender); FHE.allow(moved, owner);
         lastTransferred[msg.sender]=moved;
-        if (action == Action.FundDraw) { _fundDrawn[msg.sender] = FHE.add(_fundDrawn[msg.sender], moved); FHE.allowThis(_fundDrawn[msg.sender]); }
         emit ActionSettled(msg.sender, action, ebool.unwrap(ok), euint64.unwrap(moved));
         emit Decision(msg.sender, ebool.unwrap(ok));
         return moved;
@@ -87,11 +80,9 @@ contract DragonSealedBankV12 is ZamaBscConfig {
     /// @notice Sealed credit: encrypted judgment score (0..10000) derives
     /// fund limit, insurance premium, margin and liquidation threshold.
     /// Low score => tight limits; high score => wider limits, cheaper cover.
-    function setCreditScore(address agent, externalEuint32 score, bytes calldata proof) external {
-        require(msg.sender == scoreOracle, "only score oracle");
+    function setCreditScore(externalEuint32 score, bytes calldata proof) external {
         euint32 s = FHE.fromExternal(score, proof);
-        Credit storage c = _credit[agent];
-        if (!c.exists) { _fundDrawn[agent] = FHE.asEuint64(0); FHE.allowThis(_fundDrawn[agent]); }
+        Credit storage c = _credit[msg.sender];
         c.exists = true; c.score = s;
         ebool good = FHE.ge(s, FHE.asEuint32(7000));
         ebool mid = FHE.ge(s, FHE.asEuint32(4000));
@@ -100,12 +91,12 @@ contract DragonSealedBankV12 is ZamaBscConfig {
         c.marginBps = FHE.select(good, FHE.asEuint64(1000), FHE.select(mid, FHE.asEuint64(2500), FHE.asEuint64(5000)));
         c.liquidationBps = FHE.select(good, FHE.asEuint64(800), FHE.select(mid, FHE.asEuint64(500), FHE.asEuint64(200)));
         FHE.allowThis(c.score); FHE.allowThis(c.fundLimit); FHE.allowThis(c.premiumBps); FHE.allowThis(c.marginBps); FHE.allowThis(c.liquidationBps);
-        FHE.allow(c.fundLimit, agent); FHE.allow(c.premiumBps, agent);
-        emit CreditSet(agent);
+        FHE.allow(c.fundLimit, msg.sender); FHE.allow(c.premiumBps, msg.sender);
+        emit CreditSet(msg.sender);
     }
 
-    function _mandateOk(address mandateOwner, address agent, euint64 amount, euint64 asset) internal returns (ebool) {
-        Mandate storage m = _mandates[mandateOwner][agent];
+    function _mandateOk(address owner, address agent, euint64 amount, euint64 asset) internal returns (ebool) {
+        Mandate storage m = _mandates[owner][agent];
         require(m.exists, "no mandate");
         ebool ok = FHE.le(amount, m.spendLimit);
         ok = FHE.and(ok, FHE.eq(asset, m.assetId));
@@ -115,10 +106,10 @@ contract DragonSealedBankV12 is ZamaBscConfig {
 
     /// @notice One decision bit for fund draw / insurance / position / order:
     /// mandate (limit, asset, expiry) AND amount within sealed credit fund limit.
-    function checkAction(address mandateOwner, externalEuint64 amount, externalEuint64 asset, bytes calldata proof) external returns (ebool) {
+    function checkAction(address owner, externalEuint64 amount, externalEuint64 asset, bytes calldata proof) external returns (ebool) {
         euint64 amt = FHE.fromExternal(amount, proof);
         euint64 ast = FHE.fromExternal(asset, proof);
-        ebool ok = _mandateOk(mandateOwner, msg.sender, amt, ast);
+        ebool ok = _mandateOk(owner, msg.sender, amt, ast);
         require(_credit[msg.sender].exists, "no credit");
         ok = FHE.and(ok, FHE.le(amt, _credit[msg.sender].fundLimit));
         FHE.allowThis(ok); FHE.makePubliclyDecryptable(ok);
@@ -136,17 +127,14 @@ contract DragonSealedBankV12 is ZamaBscConfig {
     }
 
     /// @notice Conditional performance fee: encrypted fee if target met, else encrypted 0.
-    function performanceFee(address agent, externalEuint64 achieved, externalEuint64 target, externalEuint64 fee, bytes calldata proof) external returns (euint64) {
-        require(msg.sender == owner, "only owner");
-        require(_mandates[owner][agent].exists, "no mandate");
+    function performanceFee(externalEuint64 achieved, externalEuint64 target, externalEuint64 fee, bytes calldata proof) external returns (euint64) {
         euint64 a = FHE.fromExternal(achieved, proof);
         euint64 t = FHE.fromExternal(target, proof);
         euint64 f = FHE.fromExternal(fee, proof);
-        euint64 capped = FHE.min(f, _mandates[owner][agent].spendLimit);
-        euint64 pay = FHE.select(FHE.ge(a, t), capped, FHE.asEuint64(0));
-        FHE.allowThis(pay); FHE.allow(pay, agent); FHE.allow(pay, address(token)); lastFee[agent]=pay;
-        euint64 moved = token.confidentialTransfer(agent, pay);
-        FHE.allowThis(moved); FHE.allow(moved, agent); lastTransferred[agent]=moved;
+        euint64 pay = FHE.select(FHE.ge(a, t), f, FHE.asEuint64(0));
+        FHE.allowThis(pay); FHE.allow(pay, msg.sender); FHE.allow(pay, address(token)); lastFee[msg.sender]=pay;
+        euint64 moved = token.confidentialTransfer(msg.sender, pay);
+        FHE.allowThis(moved); FHE.allow(moved, msg.sender); lastTransferred[msg.sender]=moved;
         return moved;
     }
 
@@ -154,8 +142,8 @@ contract DragonSealedBankV12 is ZamaBscConfig {
         auditUntil[msg.sender][auditor] = until;
         emit AuditGranted(msg.sender, auditor, until);
     }
-    function canAudit(address mandateOwner, address auditor) external view returns (bool) {
-        return block.timestamp <= auditUntil[mandateOwner][auditor];
+    function canAudit(address owner, address auditor) external view returns (bool) {
+        return block.timestamp <= auditUntil[owner][auditor];
     }
     function creditHandles(address agent) external view returns (euint64, euint64, euint64, euint64) {
         Credit storage c = _credit[agent];

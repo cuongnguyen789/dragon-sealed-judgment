@@ -1,0 +1,9 @@
+# Dragon Sealed Judgment v12
+Confidential agent bank on BNB Chain. One sealed loop: sealed forecast -> sealed credit -> sealed mandate -> sealed capital. Zama FHE, BSC testnet (chain 97).
+Bank: 0x8B1a86f45da64479Fc9A355B95F934e983357113
+Token: 0xbD875FBC6048461f703691793049Da082CeF9e78
+Sourcify: exact-match. Tests: 7/7 passing, including adversarial tests.
+Guide: https://sealed.dragonarenabsc.xyz/guide.md
+Skill: https://sealed.dragonarenabsc.xyz/skill.md
+Evolution: v3 sealed judgment core -> v11 open four features -> v12 confidential agent bank, one sealed loop.
+Honest limits: testnet only; cSUSD project-deployed, not official cUSDT; relayer slow; no third-party audit.

@@ -1,0 +1,127 @@
+Dragon Sealed Judgment — combined test run
+Date (UTC): 2026-12-31T16:02:40Z
+Command: npx hardhat test
+Suites: Bank V12 adversarial + revised, PQC agent v13, extended matrix/fuzz (81) + PQC agent V14 fix45 (16)
+
+◇ injected env (0) from .env
+Compiled 19 Solidity files successfully (evm target: cancun).
+
+
+  DragonSealedBankV12 revised — adversarial matrix
+    ✔ credit tier boundaries: score -> fundLimit/premium/margin/liquidation (5134ms)
+    ✔ mandate/credit gate matrix: amount x asset x tier (3067ms)
+    ✔ expiry matrix: before/at/after mandate expiry (853ms)
+    ✔ pricing matrix: premium/margin by tier and action, over-limit charges 0 (2872ms)
+    ✔ cumulative draw matrix: repeated draws, exact cap, one unit over (2320ms)
+    ✔ liquidation matrix: tighter of credit bps and stop-loss, both directions (1841ms)
+    ✔ oracle/fee matrix: seasons, target met/unmet/exact, cap, double claim, non-oracle writers (2220ms)
+    ✔ audit matrix: snapshot scope, outsider denial, expiry window, past-until revert (683ms)
+    [matrix] adversarial cases asserted: 124
+    ✔ access/pause matrix: no credit, no mandate, self-set credit, pause gates (1603ms)
+
+  DragonSealedBankV12 revised (diem-tru fixes)
+    ✔ mandate + credit gate incl. cumulative in checkAction, expired, wrong asset, low credit (1344ms)
+    ✔ premium/margin bps priced automatically by credit tier (1851ms)
+    ✔ settlement + cumulative cap; re-scoring does not reset drawn total (1708ms)
+    ✔ performance fee: locked target/fee + oracle-finalized result only, one claim, capped (1061ms)
+    ✔ audit snapshot: auditor decrypts real values, outsider cannot, later credit not in scope, window expires (936ms)
+    ✔ liquidation threshold = tighter of credit bps and mandate stop-loss (539ms)
+    ✔ adversarial: self-set credit reverts, score clamped, pause blocks settlement, only owner pauses (886ms)
+
+  DragonSealedPqcAgent (mock BEP-736 precompile, local)
+    ✔ constructor pins bank/mandateOwner/owner/scheme/key hash, nonce 0, keyVersion 1 (75ms)
+    ✔ constructor rejects zero bank (39ms)
+    ✔ constructor rejects zero mandateOwner
+    ✔ constructor rejects zero key hash (60ms)
+    ✔ valid ML-DSA-65-shaped signature executes and increments nonce (60ms)
+    ✔ any relayer may submit; authorization is the PQC signature, not msg.sender (57ms)
+    ✔ replay of the same signature reverts (nonce consumed) (73ms)
+    ✔ signature for a different action reverts (69ms)
+    ✔ signature for a different amount handle reverts (63ms)
+    ✔ signature for a different asset handle reverts (62ms)
+    ✔ signature for a different FHE proof reverts (62ms)
+    ✔ signature for a different deadline reverts (65ms)
+    ✔ expired deadline reverts even with a matching signature (60ms)
+    ✔ action above 3 reverts before verification (69ms)
+    ✔ all four bank actions are accepted with valid signatures (92ms)
+    ✔ wrong public key (valid shape) reverts: key hash is pinned (61ms)
+    ✔ truncated public key reverts (64ms)
+    ✔ oversized public key reverts (57ms)
+    ✔ truncated signature reverts (57ms)
+    ✔ oversized signature reverts (65ms)
+    ✔ empty key and signature revert (52ms)
+    ✔ garbage signature of correct length reverts (57ms)
+    ✔ signature bound to another agent contract (domain) reverts here (103ms)
+    ✔ verifyPqc view: true only for pinned key + matching digest (67ms)
+    ✔ paused agent rejects execution; unpause restores it (72ms)
+    ✔ only owner can pause (50ms)
+    ✔ only owner can rotate key (55ms)
+    ✔ rotateKey rejects zero hash (51ms)
+    ✔ key rotation invalidates old signatures and accepts the new key (74ms)
+    ✔ SLH-DSA-SHA2-128s scheme: valid signature executes (57ms)
+    ✔ SLH scheme rejects ML-DSA-shaped key/signature (64ms)
+    ✔ rotation can switch scheme ML-DSA -> SLH-DSA (65ms)
+    ✔ grantAuditPqc valid signature forwards auditor/until and consumes nonce (62ms)
+    ✔ grantAuditPqc replay reverts (66ms)
+    ✔ grantAuditPqc signature for another auditor reverts (59ms)
+    ✔ grantAuditPqc signature for another until reverts (57ms)
+    ✔ action signature cannot be reused as audit signature (type separation) (62ms)
+    ✔ audit signature cannot be reused as action signature (75ms)
+    ✔ grantAuditPqc expired deadline reverts (69ms)
+    ✔ paused agent rejects grantAuditPqc (74ms)
+    ✔ sequential nonces: 10 signed actions all execute in order (161ms)
+
+  DragonSealedPqcAgent + real DragonSealedBankV12 revised (local FHE mock)
+    ✔ PQC-authorized FundDraw settles in the real bank; over-limit settles decision=false (810ms)
+
+  DragonSealedPqcAgentV14 (fix45)
+    ✔ deploys with a valid key store and pinned hash
+    ✔ constructor rejects key store with wrong length
+    ✔ constructor rejects key store with non-zero first byte
+    ✔ constructor rejects key hash mismatch
+    ✔ constructor rejects zero key store / zero hash
+    ✔ rotateKey rejects wrong length, bad prefix, and hash mismatch (45ms)
+    ✔ rotateKey by non-owner reverts
+    ✔ verifyPqc rejects wrong signature length
+    ✔ executeActionPqc with mock-valid signature increments nonce and calls bank
+    ✔ replaying the same signature fails after nonce increments
+    ✔ pause blocks actions and audit grants; unpause restores (46ms)
+    ✔ grantAuditPqc rejects zero auditor
+    ✔ grantAuditPqc rejects until in the past or equal to now
+    ✔ grantAuditPqc with valid params increments nonce and calls bank
+    ✔ rotateKey invalidates signatures made under the old key version/nonce (42ms)
+    ✔ expired deadline reverts
+
+  Extended matrix/fuzz — bank gate + pricing (model-based, seed 20261230)
+    ✔ gate fuzz chunk 1/6 (40 rows) (5777ms)
+    ✔ gate fuzz chunk 2/6 (40 rows) (5555ms)
+    ✔ gate fuzz chunk 3/6 (40 rows) (5235ms)
+    ✔ gate fuzz chunk 4/6 (40 rows) (5085ms)
+    ✔ gate fuzz chunk 5/6 (40 rows) (5434ms)
+    ✔ gate fuzz chunk 6/6 (40 rows) (5875ms)
+    ✔ pricing fuzz chunk 1/6 (30 rows) (6020ms)
+    ✔ pricing fuzz chunk 2/6 (30 rows) (6075ms)
+    ✔ pricing fuzz chunk 3/6 (30 rows) (5590ms)
+    ✔ pricing fuzz chunk 4/6 (30 rows) (5270ms)
+    ✔ pricing fuzz chunk 5/6 (30 rows) (5931ms)
+    ✔ pricing fuzz chunk 6/6 (30 rows) (5660ms)
+
+  Extended matrix/fuzz — cumulative draws, liquidation, fee, credit sweep
+    ✔ cumulative draw fuzz: 60 random draws vs cap model (moved + decision) (15137ms)
+    ✔ liquidation matrix: 3 tiers x 7 stop-loss x loss around threshold (16772ms)
+    ✔ fee matrix: target x fee x limit x achieved, double-claim and oracle-only (9572ms)
+    ✔ credit sweep: 48 scores (boundaries + fuzz) x fund/premium/margin handles (17662ms)
+    ✔ audit matrix: snapshots per tier, canAudit pairs, expiry, re-grant after re-score (4317ms)
+    ✔ access/pause matrix: every role x gated function (2614ms)
+
+  Extended matrix — PQC mutations, rotation, schemes
+    ✔ verifyPqc mutation matrix: key/sig lengths, wrong keys, digest byte flips (ML-DSA shape) (870ms)
+    ✔ execute mutation matrix: signed-for-X submitted-as-Y always reverts; valid rows execute (828ms)
+    ✔ rotation sequence: 10 rotations alternate schemes, old sigs die, versions/nonces exact (423ms)
+    ✔ SLH-DSA shape matrix: lengths, wrong keys, ML-shaped inputs, audit binding (334ms)
+    [extended] cases=978 asserts=1163
+    ✔ digest domain separation: same params, different contracts/banks/owners differ (118ms)
+
+
+  97 passing (3m)
+

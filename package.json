@@ -1,14 +1,11 @@
 {
-  "name": "dragon-sealed-judgment",
+  "name": "dragon-sealed-judgment-v12-pqc",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "compile": "hardhat compile",
     "test": "hardhat test",
-    "deploy:bsc": "node scripts/deploy-plain.js",
-    "demo:agents": "node scripts/demo-agents.mjs",
-    "build:web": "esbuild frontend/src/app.js --bundle --minify --format=iife --platform=browser --alias:node:url=./frontend/src/empty.js --alias:node:fs=./frontend/src/empty.js --alias:node:path=./frontend/src/empty.js --alias:node:crypto=./frontend/src/empty.js --outfile=frontend/dist/app.js && cp frontend/index.html frontend/dist/index.html && cp deployments-v3.json frontend/dist/config.json",
-    "demo:v3": "node scripts/demo-v3.mjs"
+    "deploy:pqc": "node scripts/deploy-pqc-agent.mjs"
   },
   "devDependencies": {
     "@fhevm/hardhat-plugin": "^0.13.0-1",
@@ -30,6 +27,7 @@
   "dependencies": {
     "@openzeppelin/confidential-contracts": "^0.5.3",
     "@openzeppelin/contracts": "^5.6.1",
-    "@zama-fhe/sdk": "^3.9.2"
+    "@zama-fhe/sdk": "^3.9.2",
+    "@noble/post-quantum": "^0.4.1"
   }
 }

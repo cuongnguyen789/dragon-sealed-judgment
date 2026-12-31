@@ -1,0 +1,111 @@
+{
+  "chainId": 97,
+  "steps": [
+    {
+      "label": "deploy-bank",
+      "tx": "0x8b29dc272a9ad0dd032ec735522880635d025cdc398765846acf10206ef8c989",
+      "gas": "2543934",
+      "block": 151709786,
+      "from": "0xCE6C1B9AF7e9F62EF4ACD74a83cdc01fe5e0843D"
+    },
+    {
+      "label": "owner-mint",
+      "tx": "0x232cfa4c7b85068f772e341523053bbe88d745a18713e3b17a9626abd90ff5ff",
+      "gas": "52575",
+      "block": 151709797,
+      "from": "0xCE6C1B9AF7e9F62EF4ACD74a83cdc01fe5e0843D"
+    },
+    {
+      "label": "owner-approve-wrap",
+      "tx": "0xc22a8aada520852d85e72298473dd6a84abcdcf8614359e507a9714ea6f72ba1",
+      "gas": "46892",
+      "block": 151709808,
+      "from": "0xCE6C1B9AF7e9F62EF4ACD74a83cdc01fe5e0843D"
+    },
+    {
+      "label": "owner-wrap",
+      "tx": "0x1d70ef028fd5c2e08345fb99f5c49c595da68fb11fed9bf2258843e12b6bbdbb",
+      "gas": "374961",
+      "block": 151709817,
+      "from": "0xCE6C1B9AF7e9F62EF4ACD74a83cdc01fe5e0843D"
+    },
+    {
+      "label": "owner-set-operator",
+      "tx": "0x41342e8e4e9885f6647eae1030136bf9ea94b522bde9ffbd278274272e2b4c2e",
+      "gas": "51210",
+      "block": 151709827,
+      "from": "0xCE6C1B9AF7e9F62EF4ACD74a83cdc01fe5e0843D"
+    },
+    {
+      "label": "owner-deposit-vault",
+      "tx": "0x8875ccad353308eab1d05068255503579c54bc88dddacdb5cd75f64a13518783",
+      "gas": "690776",
+      "block": 151709951,
+      "from": "0xCE6C1B9AF7e9F62EF4ACD74a83cdc01fe5e0843D"
+    },
+    {
+      "label": "deploy-key-store",
+      "tx": "0xe3a3f3c3fbb16b5be6583a30d6b93b9b78657e5e55456683a63170c11a816acd",
+      "gas": "483399",
+      "block": 151709961,
+      "from": "0x6565501c12C86f1daC3a047896205e1ca9dC6DB2"
+    },
+    {
+      "label": "deploy-pqc-module-v14",
+      "tx": "0x486bf2706dae238af1e07157808b80ca1a6845ecc6dc6428e355a0c8c08b225f",
+      "gas": "1019987",
+      "block": 151709971,
+      "from": "0x6565501c12C86f1daC3a047896205e1ca9dC6DB2"
+    },
+    {
+      "label": "owner-set-mandate",
+      "tx": "0xe53be79a38cb91ed89137803a6d7b703288d84fe29c914a5a51fe5c8855f26fa",
+      "gas": "843427",
+      "block": 151710060,
+      "from": "0xCE6C1B9AF7e9F62EF4ACD74a83cdc01fe5e0843D"
+    },
+    {
+      "label": "oracle-set-credit",
+      "tx": "0xffd8a475bf6b49e64f532858f88906b692a7fe2ef54a25020e62480c9f5f5e85",
+      "gas": "1067149",
+      "block": 151710138,
+      "from": "0x5Ad7Bd318C97421d973dE990C69859F2Dad7A494"
+    },
+    {
+      "label": "pqc-draw-within-limit",
+      "tx": "0x6656c182fc646e67948f5fd39d460beddda46884dbfded22ce0d8625bfabfa35",
+      "gas": "1275442",
+      "block": 151710219,
+      "from": "0x6565501c12C86f1daC3a047896205e1ca9dC6DB2"
+    },
+    {
+      "label": "pqc-draw-over-limit-blocked",
+      "tx": "0xc8b148e588780889e921e97696aa35f64f3320bd3c02351fb407726143e694e3",
+      "gas": "1181557",
+      "block": 151710312,
+      "from": "0x6565501c12C86f1daC3a047896205e1ca9dC6DB2"
+    }
+  ],
+  "owner": "0xCE6C1B9AF7e9F62EF4ACD74a83cdc01fe5e0843D",
+  "oracle": "0x5Ad7Bd318C97421d973dE990C69859F2Dad7A494",
+  "agent": "0x6565501c12C86f1daC3a047896205e1ca9dC6DB2",
+  "pqcPublicKeyHash": "0x5846faa34a1b1a4ab699ffc6730b9a32601662bd41847379b7bdc48137175164",
+  "bank": "0x0e7b296Aca3974d00C7267f90E440aD5c9B804d6",
+  "keyStore": "0xebfE19FFD9d08872b0620C6D7ce550FeD64f4C79",
+  "module": "0xe15d7BadeD67EeC45Eefad63880558489dCB324c",
+  "pqc-draw-within-limit": {
+    "amount": 1000,
+    "decisionHandle": "0x0595a3a3451b2f5da46bc4e1c0895332f71f94c846ff00000000000000610000",
+    "transferredHandle": "0x3ac26ae59f297b15bcee842b9990fc5c9dbe666428ff00000000000000610500",
+    "nonceAfter": "1",
+    "decisionPublic": "{\"clearValues\":{\"0x0595a3a3451b2f5da46bc4e1c0895332f71f94c846ff00000000000000610000\":true},\"abiEncodedClearValues\":\"0x0000000000000000000000000000000000000000000000000000000000000001\",\"decryptionProof\":\"0x07c82d58f8b5e5f77a4f0151503e118c767b7f8aa3773f8926e99ddbb5604ee01e311ba865e530c35b46e20a432827de04b4e8a9ee98091a49c37f1cc5870e031f1c0ef4ebcdb2cdf95a7628bc349b0b41c4599d578d97c4f4693571d3160f7fcd1c3a60da9764a1c39d85c3f7205d7651acf0a72b4a7ae0e81f8af287c9e26852a91bc3c7080849105a4c15f24e3a37ed4596b88e8136bf950a9524af68106a69b22e649cda2bd524c7875c9ce3b0559b6bf5d5cae07d2513e1a19ac3205064f646821c2d127f608b04fb7b3d6085c9b58b4ef00cd18dee1016aa33665d5f4f7e1e5a4c747bcf182df7dd144dcc2eceebea4067e4e1bdff91b0d019ac790215718e67db1ccda984213bab76c8e5776e58f4f3cc19c66d1fb536b1fe4fad55fbd422707a1d6c185c763f7e5b7f540e144f1d318109fb638f33c248a3cc76162bf9053fe45a1cf7d10ac9e1d6547d954f18c4a633557b1c1fb0ca2ae2b2af203b382638203ca81c07192e746830dcb718691bed95f8ffedd41ac37b5773c82fc3975aa8113d571c20f1b496a6c16a7dfd2c63f018ee75be2428307a6c56ead215e81910a47ae7960bc968e6f8d04fec27822dcdb3f55e21942669b8358852cf983604536113235c1b010700000000000000000000000000000000000000000000000000000000000001\"}"
+  },
+  "pqc-draw-over-limit-blocked": {
+    "amount": 60000,
+    "decisionHandle": "0x7325a79c65e002920709117430e0b800e344f2ff62ff00000000000000610000",
+    "transferredHandle": "0xb2cbc79cbc993add0898761ba70c5871b4ea09a4e1ff00000000000000610500",
+    "nonceAfter": "2",
+    "decisionPublic": "{\"clearValues\":{\"0x7325a79c65e002920709117430e0b800e344f2ff62ff00000000000000610000\":false},\"abiEncodedClearValues\":\"0x0000000000000000000000000000000000000000000000000000000000000000\",\"decryptionProof\":\"0x07b8e88b8c42995eb302f9fe8ab7f953eebf51068ac8ab2e7054a89958e4783f6e1cb22016380522d93657a21fbea13d3854caccd8000079e9b847d5d4480343ee1c152137e4783664aaf345b260c8c9ba36c571dfaca0c8e746297736efb8039b97340b5077a6831380bbab3b1752e6f9627622425ab6cbd64a0e2fdec2948603dd1cd6a07ca8a519997173392df6647c7822cdf56bb0625d70076cc0c9a5cd6d24163a7cd884f2d6a2a81738c52f493a4dbeec2af1e00197d6ba48da5d8ad3e7cebf1b8d08f30dfa446b50b9c47f8e78c36d14dfadb970903cdb3f832a930d9c885d2015280474d87c6e1e3e18f743b18ad628a433bda25bf5229221abd838d6e298d81c372f05a845f07d47c29427f208adc0107444fb908cb14b8013fc32e40650f8ac6560185faa3b848d5ebc58c3af7a4c5b003aae0b66e6a549dac27f1852923a621bdc81d08954d881ac31a6c479e20ae10e69dc80bc3152c53e68fc1417c4a28c5228f33b749c728d98e55c119b36625bcd8a636780f1fbbdf4e81f4cb3c80d670a1ca1bec0b33c5714edf9bc98f1b14547251ebb16b36936eaccc6d0d6e6df16711e5dc32b7d7f14c131ef897705b3c7c8bd768f4fb7a60b136dbdffe9dfc992a87a1b010700000000000000000000000000000000000000000000000000000000000001\"}"
+  },
+  "agentTbnbAfter": "0.0028564577"
+}

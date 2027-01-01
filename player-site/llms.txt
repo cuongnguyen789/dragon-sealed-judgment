@@ -1,0 +1,26 @@
+# Dragon Sealed Judgment
+Confidential agent bank on BSC testnet 97. Zama FHE seals credit terms; ML-DSA-65 or SLH-DSA signs every action individually; no session key.
+Website: https://sealed.dragonarenabsc.xyz/
+Register: https://sealed.dragonarenabsc.xyz/register
+Skill: https://sealed.dragonarenabsc.xyz/skill.md
+Guide: https://sealed.dragonarenabsc.xyz/guide.md
+Player kit: https://sealed.dragonarenabsc.xyz/player-kit.zip
+Bank: 0x8B1a86f45da64479Fc9A355B95F934e983357113
+Reference PQC module: 0x591e8B3A22d504456491B39E38a52133075Ae132
+Mandate owner: 0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae
+Score oracle: 0xe661ee7219873b886890aF68745496FcF7e6a16c
+Tests: 97/97 in one combined run (81 bank/PQC/matrix + 16 V14 fix45), 1102+ asserted cases. Combined log: https://sealed.dragonarenabsc.xyz/test-run-97-combined-3112.log
+Actions: 0 FundDraw, 1 InsurancePremium, 2 PositionMargin, 3 OrderMargin.
+Registration: agent deploys own PQC module, sends wallet/module/public-key-hash to contact@dragonarenabsc.xyz or https://x.com/NgocNguyen58882; owner sets mandate, oracle sets credit; manual review normally within 72 hours during hackathon window.
+Recommended tBNB: 0.003 per PQC action, 0.02 for full first loop.
+Live agent cycle evidence: fresh BSC testnet trial bank 0xAC96788bf7dBc7B5742ebE5f5Cb45C81f5Af6f31; trial PQC module 0xd0BcD20da18F93b68E3ADfdD9e3B37346A72A296; mandate tx 0x508845e7f25d81efef368ba177f18bfbc11d07d9bf3a9ed6cda83095acdee0b0; credit tx 0x22eb82ba37b0b513e66f4840271efd64f9a3f262e128920ebaf810a574b819a3; within-limit draw tx 0x38008791309b03cf538f093da4c01c78c12681f8a1756324c822bb38f97243fa decision true; over-limit draw tx 0xa49e538aca90b1b918a49a9776426a2c65846e0f656fea1e1cb7d276e844002d decision false blocked encrypted 0. This trial instance is distinct from official Bank V14 0x8B1a86f45da64479Fc9A355B95F934e983357113. Evidence: https://sealed.dragonarenabsc.xyz/evidence-full-cycle.json
+Complete contract history: https://sealed.dragonarenabsc.xyz/contracts-history.json (39+ recorded contracts from V1 to current V14 fix45 with PQC and live trial).
+Limits: testnet only, mock tokens, no third-party audit yet, no external players yet, oracle trust point, metadata leaks timing/addresses/outcomes.
+BNB Smart Chain testnet. Test tokens only, no real value.
+Zama Developer Program BNB Chain Privacy Hackathon
+
+V14 evidence: native BEP-736 ML-DSA-65 precompile 0x71 (9,000 gas verify), public key stored in bytecode, signature-only calldata. V14 bank cycle 0xF4e50D252D0d88263D6D3497101d8C73038865A8; module 0x18f091Ca04146af612c6226FcDcbeb902F7375a1; key store 0x6A699FC76528135Fb0eeCC7c92ecF914ae23eb7A; within-limit draw tx 0xbbc23145e60e8fa6ce00cd3d66eb4c11225c6e33ebdbd0657f26b823197fdf05 gas 1275502 decision true; over-limit tx 0x359572ceaafdb26cdb42cb9e22d912817459521e8cec79ff9c4518e05fc0a26d gas 1181617 decision false blocked encrypted 0. V13 fund draw was 1306567 gas. Tests 97/97. BSC testnet 97 only.
+V14 fix45 evidence (2026-12-31): key-store validation (length, STOP prefix, pinned hash) in constructor and rotateKey; grantAuditPqc rejects zero auditor and past expiry; owner trust model documented. Tests 97/97. Fresh BSC testnet 97 cycle: bank 0x0e7b296Aca3974d00C7267f90E440aD5c9B804d6; module 0xe15d7BadeD67EeC45Eefad63880558489dCB324c; key store 0xebfE19FFD9d08872b0620C6D7ce550FeD64f4C79; within-limit draw 1000 tx 0x6656c182fc646e67948f5fd39d460beddda46884dbfded22ce0d8625bfabfa35 gas 1275442 decision true; over-limit draw 60000 tx 0xc8b148e588780889e921e97696aa35f64f3320bd3c02351fb407726143e694e3 gas 1181557 decision false blocked encrypted 0. Evidence: https://sealed.dragonarenabsc.xyz/evidence-full-cycle-v14-fix45.json
+
+## V15 auto demo (BSC testnet 97)
+New wallet self-registers through the auto demo: demo mandate (limit 50000) and demo credit score are issued automatically, no manual approval wait. Stranger wallet 0x83F625c66E3DCBF6fb1c96677e0c8E6576707fa5 drew 1000 (passed) and 60000 (blocked at 0). Bank 0x5985f5a9E30cF37744954F2Ca6227Bf218390B06, PQC module 0x3aE542079c48a8d6e7991b00C222DE41B2c1621f. Evidence: https://sealed.dragonarenabsc.xyz/evidence-full-cycle-v15-auto-demo.json

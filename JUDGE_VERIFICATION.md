@@ -1,40 +1,62 @@
-# Judge Verification
+# Judge Verification Checklist — Dragon Sealed Judgment
 
-## Live surfaces
+Current version: **v15 auto demo** on BSC testnet 97.
 
-- App: https://sealed.dragonarenabsc.xyz/
-- Player guide: https://sealed.dragonarenabsc.xyz/guide.md
-- Player skill: https://sealed.dragonarenabsc.xyz/skill.md
-- Llms file: https://sealed.dragonarenabsc.xyz/llms.txt
-- Player kit: https://sealed.dragonarenabsc.xyz/player-kit.zip
+## Quick Links
+- Demo: https://sealed.dragonarenabsc.xyz/
+- GitHub: https://github.com/cuongnguyen789/dragon-sealed-judgment
+- Evidence: https://sealed.dragonarenabsc.xyz/evidence-full-cycle-v15-auto-demo.json
+- Test log: https://sealed.dragonarenabsc.xyz/test-run-97-combined-3112.log
 
-## Contracts
+## 1. Contracts (BSC Testnet 97)
+| Contract | Address | Status |
+|----------|---------|--------|
+| Bank (v15 auto demo) | `0x5985f5a9E30cF37744954F2Ca6227Bf218390B06` | Deployed |
+| PQC Module | `0x3aE542079c48a8d6e7991b00C222DE41B2c1621f` | Deployed |
+| Key Store | `0x17104583885766dE3a18e458044A9C210B148478` | Deployed |
 
-Network: BSC testnet, chain 97.
+The previous v14 fix45 PQC module
+`0xe15d7BadeD67EeC45Eefad63880558489dCB324c` is verified exact_match on
+Sourcify: https://sourcify.dev/server/v2/contract/97/0xe15d7BadeD67EeC45Eefad63880558489dCB324c
 
-- Judgment, agent fund and sealed positions: `0xC66F63eFE2330AFFfc8cF7FAE1e0c2FD35777867`
-- Risk insurance: `0xcBC4FF22522BA237c3982C0207882B040e87563A`
-- Sealed order book, funding and agent registry: `0x22E4DdBcBe2793177BdAA32758495154e28aABEd`
-- cSUSD ERC-7984 test token: `0xe9Ea7376CBf201353d8444307413777544a17a1C`
+## 2. Live Evidence
+- Draw 1000 (inside limit) → PASSED, decision = true
+  Tx: `0x4e83dc5f5f37d0ee3080b3f6d6a1a32630f3baceb94da6305b931d570e71d319`
+  https://testnet.bscscan.com/tx/0x4e83dc5f5f37d0ee3080b3f6d6a1a32630f3baceb94da6305b931d570e71d319
+- Draw 60000 (over limit) → BLOCKED at 0, decision = false
+  Tx: `0xa9ba38568fd70a838a97c3d93856cd323e249de3e3645f16ed8c870d3421b7cd`
+  https://testnet.bscscan.com/tx/0xa9ba38568fd70a838a97c3d93856cd323e249de3e3645f16ed8c870d3421b7cd
 
-All three open version 11 contracts are verified with exact match on Sourcify.
+## 3. v15 Auto Demo (stranger access)
+- A brand-new wallet self-registers through the auto demo.
+- A demo mandate with a sealed limit of 50000 and a demo credit score are
+  issued automatically, with no manual approval.
+- The only requirement is tBNB for gas on BSC testnet 97.
+- Verified with 7 fresh stranger wallets: 7 of 7 drew 1000 with decision
+  true and 60000 with decision false blocked at 0, with no mandate errors.
+- The auto-issued mandate and credit score are demo-only. In production the
+  owner sets the mandate and the credit oracle sets the score.
 
-## Testnet proof
+## 4. Tests
+- 97/97 tests passing
+- Log: https://sealed.dragonarenabsc.xyz/test-run-97-combined-3112.log
 
-An ordinary wallet and a registered agent have both played all four main features on BSC testnet: sealed judgment, risk insurance, agent fund, and sealed positions with the sealed order book. The order book matched a maker and a taker, insurance paid on a trigger, and positions were created.
+## 5. What to Verify
+- [ ] Open demo and run Auto Demo (or follow evidence JSON)
+- [ ] Check the two transactions on BscScan
+- [ ] Confirm decision boolean is public, amounts are not
+- [ ] Review ACCESS_CONTROL.md for differential decryption
+- [ ] Note limitations (owner pause, trusted oracle, testnet only)
 
-## Limits
+## 6. Known Limitations
+- Owner can pause and rotate keys
+- Credit score oracle is trusted
+- No third-party audit
+- Testnet only
+- Higher gas cost due to PQC signatures
 
-Testnet only. cSUSD is a self deployed test token, not official cUSDT, and has no real money value. Relayer encryption and decryption can take about 15 to 60 seconds. Mainnet readiness is not claimed.
-
-## Direct verification links
-
-- Judgment, agent fund and sealed positions on Sourcify: https://repo.sourcify.dev/97/0xC66F63eFE2330AFFfc8cF7FAE1e0c2FD35777867
-- Risk insurance on Sourcify: https://repo.sourcify.dev/97/0xcBC4FF22522BA237c3982C0207882B040e87563A
-- Sealed order book, funding and agent registry on Sourcify: https://repo.sourcify.dev/97/0x22E4DdBcBe2793177BdAA32758495154e28aABEd
-- Judgment contract on BSC testnet explorer: https://testnet.bscscan.com/address/0xC66F63eFE2330AFFfc8cF7FAE1e0c2FD35777867
-- Risk insurance on BSC testnet explorer: https://testnet.bscscan.com/address/0xcBC4FF22522BA237c3982C0207882B040e87563A
-- Sealed order book on BSC testnet explorer: https://testnet.bscscan.com/address/0x22E4DdBcBe2793177BdAA32758495154e28aABEd
-- cSUSD test token on BSC testnet explorer: https://testnet.bscscan.com/address/0xe9Ea7376CBf201353d8444307413777544a17a1C
-- Video and X post: https://x.com/ngocnguyen58882/status/2135360986781753777
-- HackQuest project: https://www.hackquest.io/projects/Dragon-Sealed-Judgment
+## 7. Next Steps (Roadmap)
+1. External audit
+2. Production oracle / decentralized score source
+3. Mainnet deployment path
+4. External agent SDK integration

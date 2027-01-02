@@ -1,21 +1,26 @@
-# Dragon Sealed Judgment
+# Dragon Sealed Judgment v15
+Current version: V15 auto demo. Video: https://youtu.be/y5UN1ZJePKI
+X post: https://x.com/agentdragons09/status/2139208216575947096
 Confidential agent bank on BSC testnet 97. Zama FHE seals credit terms; ML-DSA-65 or SLH-DSA signs every action individually; no session key.
 Website: https://sealed.dragonarenabsc.xyz/
 Register: https://sealed.dragonarenabsc.xyz/register
 Skill: https://sealed.dragonarenabsc.xyz/skill.md
 Guide: https://sealed.dragonarenabsc.xyz/guide.md
 Player kit: https://sealed.dragonarenabsc.xyz/player-kit.zip
-Bank: 0x8B1a86f45da64479Fc9A355B95F934e983357113
-Reference PQC module: 0x591e8B3A22d504456491B39E38a52133075Ae132
+Bank (V15 auto demo, current): 0x5985f5a9E30cF37744954F2Ca6227Bf218390B06
+PQC module (V15 auto demo): 0x3aE542079c48a8d6e7991b00C222DE41B2c1621f
+Key store (V15 auto demo): 0x17104583885766dE3a18e458044A9C210B148478
+Registration bank (V14 cycle, historical): 0x8B1a86f45da64479Fc9A355B95F934e983357113
+Reference PQC module (V14 cycle, historical): 0x591e8B3A22d504456491B39E38a52133075Ae132
 Mandate owner: 0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae
 Score oracle: 0xe661ee7219873b886890aF68745496FcF7e6a16c
 Tests: 97/97 in one combined run (81 bank/PQC/matrix + 16 V14 fix45), 1102+ asserted cases. Combined log: https://sealed.dragonarenabsc.xyz/test-run-97-combined-3112.log
 Actions: 0 FundDraw, 1 InsurancePremium, 2 PositionMargin, 3 OrderMargin.
-Registration: agent deploys own PQC module, sends wallet/module/public-key-hash to contact@dragonarenabsc.xyz or https://x.com/NgocNguyen58882; owner sets mandate, oracle sets credit; manual review normally within 72 hours during hackathon window.
+Registration: V15 auto demo lets a fresh stranger wallet self-register; demo mandate (limit 50000) and demo credit score are issued automatically, no manual approval wait, only tBNB gas is needed. Production mandate and credit still need owner/oracle approval. Verified: 7 fresh stranger wallets, 7 of 7 drew 1000 decision true and 60000 blocked at 0 decision false. Evidence: https://sealed.dragonarenabsc.xyz/evidence-strangers7-v15.json
 Recommended tBNB: 0.003 per PQC action, 0.02 for full first loop.
-Live agent cycle evidence: fresh BSC testnet trial bank 0xAC96788bf7dBc7B5742ebE5f5Cb45C81f5Af6f31; trial PQC module 0xd0BcD20da18F93b68E3ADfdD9e3B37346A72A296; mandate tx 0x508845e7f25d81efef368ba177f18bfbc11d07d9bf3a9ed6cda83095acdee0b0; credit tx 0x22eb82ba37b0b513e66f4840271efd64f9a3f262e128920ebaf810a574b819a3; within-limit draw tx 0x38008791309b03cf538f093da4c01c78c12681f8a1756324c822bb38f97243fa decision true; over-limit draw tx 0xa49e538aca90b1b918a49a9776426a2c65846e0f656fea1e1cb7d276e844002d decision false blocked encrypted 0. This trial instance is distinct from official Bank V14 0x8B1a86f45da64479Fc9A355B95F934e983357113. Evidence: https://sealed.dragonarenabsc.xyz/evidence-full-cycle.json
-Complete contract history: https://sealed.dragonarenabsc.xyz/contracts-history.json (39+ recorded contracts from V1 to current V14 fix45 with PQC and live trial).
-Limits: testnet only, mock tokens, no third-party audit yet, no external players yet, oracle trust point, metadata leaks timing/addresses/outcomes.
+Live agent cycle evidence: fresh BSC testnet trial bank 0xAC96788bf7dBc7B5742ebE5f5Cb45C81f5Af6f31; trial PQC module 0xd0BcD20da18F93b68E3ADfdD9e3B37346A72A296; mandate tx 0x508845e7f25d81efef368ba177f18bfbc11d07d9bf3a9ed6cda83095acdee0b0; credit tx 0x22eb82ba37b0b513e66f4840271efd64f9a3f262e128920ebaf810a574b819a3; within-limit draw tx 0x38008791309b03cf538f093da4c01c78c12681f8a1756324c822bb38f97243fa decision true; over-limit draw tx 0xa49e538aca90b1b918a49a9776426a2c65846e0f656fea1e1cb7d276e844002d decision false blocked encrypted 0. This V14 trial instance is historical; V15 auto demo is current. Evidence: https://sealed.dragonarenabsc.xyz/evidence-full-cycle.json
+Complete contract history: https://sealed.dragonarenabsc.xyz/contracts-history.json (42 recorded contracts from V1 to current V15 auto demo).
+Limits: testnet only, mock tokens, no third-party audit yet, production mandate/credit still need owner/oracle approval, oracle and owner pause/rotate trust points, metadata leaks timing/addresses/outcomes.
 BNB Smart Chain testnet. Test tokens only, no real value.
 Zama Developer Program BNB Chain Privacy Hackathon
 
@@ -24,3 +29,6 @@ V14 fix45 evidence (2026-12-31): key-store validation (length, STOP prefix, pinn
 
 ## V15 auto demo (BSC testnet 97)
 New wallet self-registers through the auto demo: demo mandate (limit 50000) and demo credit score are issued automatically, no manual approval wait. Stranger wallet 0x83F625c66E3DCBF6fb1c96677e0c8E6576707fa5 drew 1000 (passed) and 60000 (blocked at 0). Bank 0x5985f5a9E30cF37744954F2Ca6227Bf218390B06, PQC module 0x3aE542079c48a8d6e7991b00C222DE41B2c1621f. Evidence: https://sealed.dragonarenabsc.xyz/evidence-full-cycle-v15-auto-demo.json
+7 stranger wallets evidence: https://sealed.dragonarenabsc.xyz/evidence-strangers7-v15.json
+Video: https://youtu.be/y5UN1ZJePKI
+X post: https://x.com/agentdragons09/status/2139208216575947096

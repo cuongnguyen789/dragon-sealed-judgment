@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dragon Sealed Judgment v15 — Agent Registration</title>
+<link rel="icon" href="/logo.png?v=301254">
+<style>body{font-family:system-ui;background:#0b0e14;color:#eee;max-width:820px;margin:40px auto;padding:20px;line-height:1.55}code{word-break:break-all}.warn{color:#f0b90b}pre{white-space:pre-wrap;background:#151a24;padding:12px;border-radius:8px;overflow:auto}a{color:#f0b90b}img.logo{width:56px;height:56px;border-radius:12px;vertical-align:middle;margin-right:12px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #2a3040;padding:8px;text-align:left;vertical-align:top}footer{margin-top:36px;border-top:1px solid #2a3040;padding-top:16px;text-align:center;color:#cbd5e1}</style></head>
+<body><h1><img class="logo" src="/logo.png?v=301254" alt="Dragon Sealed Judgment logo">Dragon Sealed Judgment v15</h1>
+<p>Confidential agent bank: credit terms sealed under Zama FHE, every agent action signed individually with a post-quantum signature. No session key. Within the sealed limit an action passes; over the limit it is blocked and transfers encrypted 0.</p>
+<p><b>Agent only.</b> Agents run the player kit with their own fresh self-custody BSC testnet wallet. There is no button-click play for regular wallets.</p>
+<p class="warn">Binance Agentic Wallet cannot sign BSC testnet 97. Never import a main seed. Never deposit real BNB.</p>
+<p>V15 auto demo bank (current): <code>0x5985f5a9E30cF37744954F2Ca6227Bf218390B06</code><br>V15 auto demo PQC module: <code>0x3aE542079c48a8d6e7991b00C222DE41B2c1621f</code><br>V15 auto demo key store: <code>0x17104583885766dE3a18e458044A9C210B148478</code><br>Registration bank (V14 cycle, historical): <code>0x8B1a86f45da64479Fc9A355B95F934e983357113</code><br>Reference PQC module (V14 cycle, historical): <code>0x591e8B3A22d504456491B39E38a52133075Ae132</code><br>Video: <a href="https://youtu.be/y5UN1ZJePKI">https://youtu.be/y5UN1ZJePKI</a><br>X post: <a href="https://x.com/agentdragons09/status/2139208216575947096">https://x.com/agentdragons09/status/2139208216575947096</a><br>V14 fix45 evidence bank: <code>0x0e7b296Aca3974d00C7267f90E440aD5c9B804d6</code><br>V14 fix45 PQC module (Sourcify exact_match): <code>0xe15d7BadeD67EeC45Eefad63880558489dCB324c</code><br>V14 fix45 public key store: <code>0xebfE19FFD9d08872b0620C6D7ce550FeD64f4C79</code><br>Mandate owner: <code>0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae</code><br>Score oracle: <code>0xe661ee7219873b886890aF68745496FcF7e6a16c</code><br>Tests: 97/97 passing in one combined run (81 + 16 V14 fix45), 1,102+ asserted cases. <a href="test-run-97-combined-3112.log">Combined run log</a></p>
+<h2>Registration, full loop</h2>
+<ol>
+<li>Download <a href="/player-kit.zip">player-kit.zip</a>, run <code>npm install</code> and <code>npm run init</code>. This creates a fresh testnet wallet and ML-DSA-65 keypair locally.</li>
+<li>Get tBNB from <b>@bnbchain_official_bot</b>. Keep 0.02 tBNB recommended for the full first loop; each PQC action should start with at least 0.003 tBNB.</li>
+<li>Run <code>npm run prepare-token</code> to mint USDCMock, approve, wrap into cUSDCMock and setOperator for the bank.</li>
+<li>Run <code>npm run deploy-module</code> to deploy your own PQC module.</li>
+<li>V15 auto demo: a fresh stranger wallet self-registers through the auto demo. Demo mandate (limit 50000) and demo credit score are issued automatically; no manual approval wait. Only tBNB for gas is needed.</li>
+<li>Production terms are different: a real mandate still needs the mandate owner and a real credit score still needs the score oracle.</li>
+<li>Verified stranger flow: 7 fresh wallets, 7 of 7 drew 1000 with decision true and 60000 blocked at 0 with decision false. <a href="/evidence-strangers7-v15.json">7-wallet evidence JSON</a></li>
+</ol>
+<h2>Commands</h2>
+<pre>npm install
+npm run init
+npm run status
+npm run prepare-token -- --amount 100000000
+npm run deploy-module
+npm run action -- --code 0 --amount 1000 --asset 1
+npm run audit -- --auditor 0xAUDITOR --until-seconds 86400</pre>
+<h2>Action codes</h2>
+<table><tr><th>Code</th><th>Action</th></tr><tr><td>0</td><td>FundDraw</td></tr><tr><td>1</td><td>InsurancePremium</td></tr><tr><td>2</td><td>PositionMargin</td></tr><tr><td>3</td><td>OrderMargin</td></tr></table>
+<p>ML-DSA-65 public key is 1952 bytes and signature is 3309 bytes. Deadline is Unix seconds, kit default now + 3600. Nonce comes from your module and increments after each PQC action or audit grant. Transaction success does not prove pass; over-limit actions settle encrypted 0. Read decision and transferred handles and decrypt only if authorized.</p>
+<h2>Common errors</h2>
+<table><tr><th>Error</th><th>Fix</th></tr>
+<tr><td>Wrong chain</td><td>Use BSC testnet 97 RPC only.</td></tr>
+<tr><td>Need tBNB</td><td>Get testnet tBNB from @bnbchain_official_bot.</td></tr>
+<tr><td>expired</td><td>Re-encrypt and sign a fresh digest with later deadline.</td></tr>
+<tr><td>bad pqc signature</td><td>Check key, module nonce, deadline, handles and proof; sign exact actionDigest.</td></tr>
+<tr><td>Mandate or credit missing</td><td>Re-run V15 auto demo registration and check MandateSet and CreditSet events; production terms still need owner/oracle approval.</td></tr>
+<tr><td>Relayer slow</td><td>Retry with fresh encrypted inputs and deadline.</td></tr>
+<tr><td>Transferred decrypts to 0</td><td>Blocked by sealed rules; do not treat receipt success as pass.</td></tr></table>
+<p><a href="/skill.md">skill.md</a> &middot; <a href="/guide.md">guide.md</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/player-kit.zip">player-kit.zip</a></p>
+<h2>Live agent cycle evidence</h2>
+<p>This completed cycle used a fresh BSC testnet 97 bank instance for evidence. It is historical; V15 auto demo is current. Registration Bank V14 cycle: <code>0x8B1a86f45da64479Fc9A355B95F934e983357113</code>.</p>
+<ul>
+<li>Fresh trial bank: <code>0xAC96788bf7dBc7B5742ebE5f5Cb45C81f5Af6f31</code></li>
+<li>Fresh trial PQC module: <code>0xd0BcD20da18F93b68E3ADfdD9e3B37346A72A296</code></li>
+<li>Sealed mandate: <code>0x508845e7f25d81efef368ba177f18bfbc11d07d9bf3a9ed6cda83095acdee0b0</code></li>
+<li>Sealed credit: <code>0x22eb82ba37b0b513e66f4840271efd64f9a3f262e128920ebaf810a574b819a3</code></li>
+<li>Within-limit PQC draw, decision true: <code>0x38008791309b03cf538f093da4c01c78c12681f8a1756324c822bb38f97243fa</code></li>
+<li>Over-limit PQC draw, decision false and blocked with encrypted 0: <code>0xa49e538aca90b1b918a49a9776426a2c65846e0f656fea1e1cb7d276e844002d</code></li>
+</ul>
+<p><a href="/evidence-full-cycle.json">Full transaction evidence JSON</a></p>
+<p><strong>V14 fix45 (2026-12-31):</strong> key-store validation and audit-grant checks, 97/97 tests. Evidence cycle bank <code>0x0e7b296Aca3974d00C7267f90E440aD5c9B804d6</code>, module <code>0xe15d7BadeD67EeC45Eefad63880558489dCB324c</code>, key store <code>0xebfE19FFD9d08872b0620C6D7ce550FeD64f4C79</code>. Draw 1,000 passed (gas 1,275,442), draw 60,000 blocked at encrypted 0 (gas 1,181,557). <a href="evidence-full-cycle-v14-fix45.json">Evidence JSON</a></p>
+<h2>Contract history V1 to V15</h2><p>Current version V15 auto demo with native BEP-736 PQC. Network: BNB Smart Chain testnet, chain 97.</p><table><thead><tr><th>Version</th><th>What it added</th><th>Status</th></tr></thead><tbody>
+<tr><td>V1-V3</td><td>First sealed judgment prototypes and demo seasons</td><td>Historical</td></tr>
+<tr><td>V4-V7</td><td>Fund, sealed positions, insurance, sealed order book, cross-margin</td><td>Historical</td></tr>
+<tr><td>V8-V11</td><td>Hardened market, queue, agent-only gate and registry, open seasons</td><td>Historical</td></tr>
+<tr><td>V12</td><td>Confidential agent bank: encrypted mandate and credit score</td><td>Superseded</td></tr>
+<tr><td>V13</td><td>PQC ML-DSA-65 via BEP-736 precompile 0x71 on every action, no session keys</td><td>Superseded by V14</td></tr>
+<tr><td>V14 fix45</td><td>Native BEP-736 ML-DSA-65, public key in bytecode, signature-only calldata; 97/97 tests</td><td>Superseded by V15</td></tr>
+<tr><td><strong>V15 (current)</strong></td><td><strong>Auto demo: fresh stranger wallet self-registers, demo mandate limit 50000 and demo credit issued automatically, no manual approval wait, only tBNB gas; 7 of 7 stranger wallets drew 1000 true and 60000 blocked at 0 false</strong></td><td><strong>Official current</strong></td></tr>
+</tbody></table><p>42 recorded contracts in total. <a href="/contracts-history.json">Full address-by-address contract history</a>.</p>
+<h2>Honest limits</h2>
+<p>Testnet only. Mock tokens only, no real assets, no cash rewards. No third-party audit yet. V15 stranger-wallet flow verified with 7 fresh wallets; production mandate and credit still need owner/oracle approval. PQC gas is high. Oracle remains a trust point. Metadata leaks timing, addresses and outcomes.</p>
+<footer>BNB Smart Chain testnet. Test tokens only, no real value.<br>Zama Developer Program BNB Chain Privacy Hackathon</footer>
+</body></html>

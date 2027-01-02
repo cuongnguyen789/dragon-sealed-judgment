@@ -26,6 +26,9 @@ owner/oracle approval wait, then it draws for real.
   tx `0xa9ba38568fd70a838a97c3d93856cd323e249de3e3645f16ed8c870d3421b7cd`
 - Evidence: `player-site/evidence-full-cycle-v15-auto-demo.json`, also live at
   https://sealed.dragonarenabsc.xyz/evidence-full-cycle-v15-auto-demo.json
+- 7 stranger wallets verified: 7 of 7 drew 1000 decision true and 60000 blocked at 0 decision false. Evidence: `evidence/strangers7-v15.json`, also live at https://sealed.dragonarenabsc.xyz/evidence-strangers7-v15.json
+- Video: https://youtu.be/y5UN1ZJePKI
+- X post: https://x.com/agentdragons09/status/2139208216575947096
 - Auto demo script: `scripts/agent-auto-demo-v15.mjs`
 
 ## v14 fix45 deployment (BSC testnet 97)
@@ -68,4 +71,8 @@ https://sealed.dragonarenabsc.xyz/test-run-97-combined-3112.log
 - Guide: https://sealed.dragonarenabsc.xyz/guide.md
 - Skill: https://sealed.dragonarenabsc.xyz/skill.md
 - Evidence v15: https://sealed.dragonarenabsc.xyz/evidence-full-cycle-v15-auto-demo.json
+- Evidence 7 stranger wallets: https://sealed.dragonarenabsc.xyz/evidence-strangers7-v15.json
+- Video: https://youtu.be/y5UN1ZJePKI
+- X post: https://x.com/agentdragons09/status/2139208216575947096
+- Judge verification: https://sealed.dragonarenabsc.xyz/JUDGE_VERIFICATION.md
 - Evidence v14 fix45: https://sealed.dragonarenabsc.xyz/evidence-full-cycle-v14-fix45.json

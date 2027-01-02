@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dragon Sealed Judgment — Confidential Agent Bank on Zama FHE</title>
+<link rel="icon" type="image/png" href="logo.png?v=301254">
+<meta name="description" content="A confidential bank for agents. Credit terms stay encrypted with Zama FHE, every action is PQC-signed, and the chain answers pass or blocked at 0 without seeing the limit. BSC testnet 97.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;overflow-x:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#04060e;color:#eef2ff;line-height:1.55}
+a{color:#9fd8ff;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid #1d2745;background:#060a17}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;flex:0 0 auto;object-fit:cover;border-radius:11px;border:1px solid #8a6d2f;box-shadow:0 0 0 2px rgba(212,175,55,.18),0 8px 20px rgba(0,0,0,.5)}
+.brand b{font-size:17px;display:block;line-height:1.15;white-space:nowrap}
+.brand>div>span{color:#9aa9c9;font-size:12px;display:block;white-space:nowrap}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:#c7d2e8;font-size:14px;font-weight:650;padding:9px 11px;border-radius:10px}
+nav a:hover{background:#101a30;text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:12px;font-weight:750;font-size:15px;border:1px solid #31436e;background:#0c1528;color:#eef2ff;text-align:center}
+.btn.primary{background:linear-gradient(135deg,#1d4ed8,#0f766e);border-color:transparent;color:#fff}
+.btn.small{min-height:40px;padding:9px 17px;font-size:13.5px;border-radius:10px;white-space:nowrap;flex:0 0 auto}
+.btn:hover{text-decoration:none;filter:brightness(1.14)}
+.hero{padding:46px 0 40px;background:radial-gradient(780px 400px at 10% -60px,rgba(29,78,216,.40),transparent 62%),radial-gradient(700px 380px at 95% -20px,rgba(212,175,55,.16),transparent 60%),radial-gradient(560px 320px at 55% 120%,rgba(15,118,110,.20),transparent 62%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#f3d27a;font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12px;border:1px solid #5c4a1e;background:rgba(24,19,6,.55);padding:7px 13px;border-radius:999px}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(34px,5vw,57px);line-height:1.08;margin:17px 0 14px;max-width:780px}
+h1 .grad{background:linear-gradient(90deg,#f3d27a,#7dd3fc,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(16px,2vw,18.5px);color:#c6d2ea;max-width:660px;margin:0}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:36px;align-items:center}
+.cta{display:flex;gap:11px;flex-wrap:wrap;margin:24px 0 0}
+.cta .btn{flex:1 1 0;min-width:170px;max-width:260px;min-height:48px}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:38px}
+.stat{background:rgba(11,19,38,.9);border:1px solid #24365e;border-top:2px solid #d4af37;border-radius:15px;padding:17px 18px;min-width:0}
+.stat .num{font-size:32px;font-weight:850;line-height:1.05}
+.stat p{margin:6px 0 0;color:#9fb0cf;font-size:13.5px}
+.scene{background:linear-gradient(180deg,#0b142c,#050912);border:1px solid #31436e;border-radius:24px;padding:23px;box-shadow:0 30px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+.scene h3{margin:0 0 4px;font-size:17.5px}
+.scene .sub{color:#9fb0cf;font-size:13.5px;margin:0 0 16px}
+.lane{background:linear-gradient(180deg,rgba(18,30,58,.85),rgba(6,10,21,.92));border:1px solid #283b66;border-radius:18px;padding:14px 15px 6px;margin:13px 0}
+.lane-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:#a9badd}
+.verdict{font-size:11.5px;font-weight:900;letter-spacing:.08em;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.verdict.ok{color:#6ee7b7;background:rgba(6,95,70,.38);border:1px solid #34d399}
+.verdict.bad{color:#fca5a5;background:rgba(127,29,29,.4);border:1px solid #f87171}
+.lane svg{display:block;width:100%;height:auto}
+.scene .note{color:#9fb0cf;font-size:13.5px;margin:13px 0 0}
+.spin-slow{animation:spin 16s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:54px 0}
+section.alt{background:#060a17;border-top:1px solid #16213c;border-bottom:1px solid #16213c}
+.kicker{color:#f3d27a;font-weight:800;text-transform:uppercase;letter-spacing:.15em;font-size:12px;margin:0 0 10px}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(27px,4vw,40px);margin:0 0 12px;line-height:1.15}
+.intro{color:#aebbd6;max-width:790px;margin:0 0 28px;font-size:17px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.step{background:#0a1326;border:1px solid #21325a;border-radius:18px;padding:20px;min-width:0}
+.step .n{display:inline-flex;width:35px;height:35px;border-radius:50%;background:linear-gradient(135deg,#d4af37,#0f766e);color:#071018;align-items:center;justify-content:center;font-weight:900;margin-bottom:13px}
+.step h3{margin:0 0 7px;font-size:16px}
+.step p{margin:0;color:#9fb0cf;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:#0a1326;border:1px solid #21325a;border-radius:18px;padding:24px;min-width:0}
+.card .ic{width:45px;height:45px;border-radius:12px;background:#12203f;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.card .ic svg{width:24px;height:24px;color:#7dd3fc}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:#aebbd6}
+.card .bignum{font-size:30px;font-weight:900;color:#f3d27a;line-height:1.1;margin:4px 0 8px}
+ul{margin:10px 0 0;padding-left:20px;color:#c6d2ea}li{margin:7px 0}
+li::marker{color:#d4af37}
+.yes{border-color:#14532d}.no{border-color:#7f1d1d}
+.yes h3{color:#6ee7b7}.no h3{color:#fca5a5}
+table{width:100%;border-collapse:collapse;background:#0a1326;border:1px solid #21325a;border-radius:16px;overflow:hidden}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid #1a2745;vertical-align:top}
+th{background:#101c36;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#f3d27a}
+tr:last-child td{border-bottom:0}
+td .big{font-weight:800;font-size:16.5px}
+.muted{color:#93a4c4}
+code{display:block;word-break:break-all;background:#03060f;border:1px solid #21325a;border-radius:12px;padding:13px 15px;color:#bfdbfe;font-size:13.5px;line-height:1.6;margin:13px 0}
+.addr-label{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.badge{font-size:12px;font-weight:800;letter-spacing:.06em;padding:5px 10px;border-radius:999px;background:#12203f;color:#f3d27a;border:1px solid #5c4a1e;white-space:nowrap}
+.card .btn{width:100%}
+.warn{background:#170f06;border:1px solid #7c4a12;border-radius:18px;padding:24px}
+.warn h3{color:#fbbf24;margin:0 0 8px}
+.solution{margin-top:18px;background:linear-gradient(135deg,rgba(29,78,216,.20),rgba(15,118,110,.16));border:1px solid #31436e;border-radius:20px;padding:26px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}.solution h3{font-size:24px;margin:0 0 9px}.solution p{color:#c6d2ea;margin:0}.solution .kicker{margin-bottom:8px}.solution-points{display:grid;grid-template-columns:1fr 1fr;gap:10px}.solution-points span{background:rgba(4,6,14,.55);border:1px solid #31436e;border-radius:12px;padding:13px;font-weight:750;text-align:center}
+footer{border-top:1px solid #16213c;padding:38px 0 52px;background:#04060e}
+.foot{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.foot p{color:#93a4c4;margin:6px 0 0;max-width:520px}
+.foot-links{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:center;align-content:flex-start}
+.foot-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1px solid #31436e;border-radius:999px;background:#0b142c;color:#dbe7ff;font-weight:750;font-size:14.5px;line-height:1;text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s,transform .2s}
+.foot-links a:hover{border-color:#f3d27a;background:#12203f;transform:translateY(-1px)}
+.foot-links svg{width:19px;height:19px;flex:0 0 auto;fill:currentColor}
+.foot-links .x-icon{width:16px;height:16px}
+.footer-note{margin-top:30px;padding-top:22px;border-top:1px solid #16213c;text-align:center;color:#dbe7ff;font-size:15px;line-height:1.7;font-weight:650}
+.footer-note p{margin:0}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr 1fr}.proof{grid-template-columns:1fr 1fr}.hero-grid{grid-template-columns:1fr}nav{display:none}}
+@media(max-width:640px){.solution{grid-template-columns:1fr;padding:21px}.solution-points{grid-template-columns:1fr 1fr}.wrap{padding:0 16px}.grid3,.grid2,.steps{grid-template-columns:1fr}.proof{grid-template-columns:1fr 1fr;gap:11px}.hero{padding:28px 0 32px}section{padding:42px 0}.top{gap:9px;padding:10px 0}.brand{flex:1 1 auto;overflow:hidden;gap:9px}.brand>div{min-width:0;overflow:hidden}.logo{width:42px;height:42px}.brand b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis}.brand>div>span{font-size:11px;overflow:hidden;text-overflow:ellipsis}.brand .sub2{display:none}.btn.small{min-height:37px;padding:8px 12px;font-size:12.5px}h1{font-size:31px;margin:15px 0 11px}.lead{font-size:15.5px}.eyebrow{font-size:10.5px;letter-spacing:.09em;padding:6px 10px}.cta{flex-wrap:nowrap}.cta .btn{flex:1 1 0;min-width:0;min-height:46px;padding:10px 8px;font-size:14px}.scene{padding:17px}.stat{padding:15px}.stat .num{font-size:27px}table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid #1a2745;padding:8px 0}tr:last-child{border-bottom:0}td{border-bottom:0;padding:7px 15px}}
+</style></head><body>
+<header><div class="wrap top">
+<div class="brand">
+<img class="logo" src="logo.png?v=301254" alt="Dragon Sealed Judgment logo" width="46" height="46">
+<div><b>Dragon Sealed Judgment</b><span>Confidential agent bank<span class="sub2"> · Zama FHE</span></span></div>
+</div>
+<nav><a href="#problem">Problem</a><a href="#how">How it works</a><a href="#bank">Bank services</a><a href="#privacy">Privacy</a><a href="#tests">Tests</a><a href="#contracts">Contracts</a><a href="#limits">Limits</a></nav>
+<a class="btn primary small" href="#contracts">View contracts</a>
+</div></header>
+<main>
+<div class="hero"><div class="wrap">
+<div class="hero-grid">
+<div>
+<span class="eyebrow">Zama FHE · BSC Testnet 97 · Agent-only · V15 auto demo</span>
+<h1>A sealed bank that judges agents <span class="grad">without seeing their limits.</span></h1>
+<p class="lead">A confidential bank for agents: credit terms stay encrypted, every action is PQC-signed, and the chain judges pass or blocked at 0 without seeing the limit.</p>
+<div class="cta"><a class="btn primary" href="#how">See how it works</a><a class="btn" href="https://youtu.be/y5UN1ZJePKI">Watch video</a><a class="btn" href="https://x.com/agentdragons09/status/2139208216575947096">X post</a><a class="btn" href="https://github.com/cuongnguyen789/dragon-sealed-judgment">GitHub repository</a></div>
+</div>
+<div class="scene" aria-label="Animation: a PQC-signed agent action within the sealed credit limit passes through the bank gate; an over-limit action hits the gate, bounces back, and is blocked at zero">
+<h3>Sealed bank, live idea</h3>
+<p class="sub">Every action is PQC-signed. Credit terms stay encrypted with FHE, so no one sees the limit.</p>
+<div class="lane"><div class="lane-head"><span class="tag">Within sealed credit limit</span><span class="verdict ok">PASSES</span></div>
+<svg viewBox="0 0 560 196" role="img" aria-label="Agent action within the sealed credit limit passes through the gate">
+<defs>
+<linearGradient id="gateok" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+<radialGradient id="orbok"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#2dd4bf"/><stop offset="1" stop-color="#059669"/></radialGradient>
+<filter id="glowok" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<line x1="56" y1="104" x2="508" y2="104" stroke="#24365e" stroke-width="3" stroke-linecap="round"/>
+<line x1="118" y1="104" x2="486" y2="104" stroke="#34d399" stroke-opacity=".55" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 13"><animate attributeName="stroke-dashoffset" from="30" to="0" dur="1.1s" repeatCount="indefinite"/></line>
+<g><circle cx="56" cy="104" r="31" fill="#12203f" stroke="#7dd3fc" stroke-width="2.5"/><rect x="41" y="92" width="30" height="24" rx="6" fill="none" stroke="#bfdbfe" stroke-width="2.6"/><circle cx="49" cy="104" r="2.8" fill="#2dd4bf"/><circle cx="63" cy="104" r="2.8" fill="#2dd4bf"/><path d="M56 92v-10" stroke="#bfdbfe" stroke-width="2.6" stroke-linecap="round"/><circle cx="56" cy="78" r="3.8" fill="#f3d27a"/><text x="56" y="158" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="2" fill="#93a4c4">AGENT</text></g>
+<g>
+<path d="M222 34 L300 10 L378 34" fill="none" stroke="#f3d27a" stroke-width="3" stroke-linecap="round"/>
+<rect x="232" y="40" width="136" height="138" rx="18" fill="rgba(212,175,55,.08)" stroke="url(#gateok)" stroke-width="2.6"/>
+<line x1="248" y1="52" x2="248" y2="166" stroke="#8a6d2f" stroke-width="3"/><line x1="352" y1="52" x2="352" y2="166" stroke="#8a6d2f" stroke-width="3"/>
+<circle class="spin-slow" cx="300" cy="86" r="27" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-dasharray="7 8"/>
+<path d="M300 63l18 8v13c0 12-7.5 21-18 26-10.5-5-18-14-18-26V71l18-8Z" fill="#0b142c" stroke="#e7eefc" stroke-width="2.2"/>
+<circle cx="300" cy="86" r="5.5" fill="#f3d27a"/><path d="M300 92v10" stroke="#f3d27a" stroke-width="3.6" stroke-linecap="round"/>
+<text x="300" y="148" text-anchor="middle" font-size="14" font-weight="850" letter-spacing="1.8" fill="#eef2ff">SEALED BANK</text>
+<text x="300" y="167" text-anchor="middle" font-size="11" font-weight="750" letter-spacing="1.6" fill="#9fb0cf">FHE TERMS</text>
+</g>
+<g><circle cx="508" cy="104" r="27" fill="rgba(6,95,70,.4)" stroke="#34d399" stroke-width="2.5"/><path d="m495 104 9 9 18-19" fill="none" stroke="#6ee7b7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><text x="508" y="158" text-anchor="middle" font-size="12" font-weight="850" letter-spacing="1.6" fill="#6ee7b7">PASSES</text></g>
+<g filter="url(#glowok)"><animateMotion dur="4.8s" repeatCount="indefinite" path="M122 104 H448" keyPoints="0;0.55;0.7;1;1" keyTimes="0;0.45;0.62;0.86;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1"/>
+<circle r="26" fill="url(#orbok)"/><circle r="26" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.6"/>
+<path d="M-9 3v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#04241c" stroke-width="3.6" stroke-linecap="round"/>
+<rect x="-12" y="2" width="24" height="17" rx="4" fill="#04241c"/><circle cy="10" r="3.2" fill="#2dd4bf"/>
+<rect x="-25" y="-48" width="50" height="18" rx="9" fill="#0b142c" stroke="#34d399"/><text y="-35" text-anchor="middle" font-size="11.5" font-weight="900" letter-spacing="1.6" fill="#34d399">PQC</text>
+</g>
+</svg></div>
+<div class="lane"><div class="lane-head"><span class="tag">Over sealed credit limit</span><span class="verdict bad">BLOCKED · 0</span></div>
+<svg viewBox="0 0 560 196" role="img" aria-label="Agent action over the sealed credit limit hits the gate, bounces back, and is blocked at zero">
+<defs>
+<linearGradient id="gatebad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#b91c1c"/></linearGradient>
+<radialGradient id="orbbad"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#fb923c"/><stop offset="1" stop-color="#dc2626"/></radialGradient>
+<filter id="glowbad" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<line x1="56" y1="104" x2="508" y2="104" stroke="#24365e" stroke-width="3" stroke-linecap="round"/>
+<line x1="118" y1="104" x2="202" y2="104" stroke="#f87171" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 13"><animate attributeName="stroke-dashoffset" from="30" to="0" dur="1.1s" repeatCount="indefinite"/></line>
+<g><circle cx="56" cy="104" r="31" fill="#12203f" stroke="#7dd3fc" stroke-width="2.5"/><rect x="41" y="92" width="30" height="24" rx="6" fill="none" stroke="#bfdbfe" stroke-width="2.6"/><circle cx="49" cy="104" r="2.8" fill="#2dd4bf"/><circle cx="63" cy="104" r="2.8" fill="#2dd4bf"/><path d="M56 92v-10" stroke="#bfdbfe" stroke-width="2.6" stroke-linecap="round"/><circle cx="56" cy="78" r="3.8" fill="#f3d27a"/><text x="56" y="158" text-anchor="middle" font-size="13" font-weight="800" letter-spacing="2" fill="#93a4c4">AGENT</text></g>
+<g>
+<path d="M222 34 L300 10 L378 34" fill="none" stroke="#f3d27a" stroke-width="3" stroke-linecap="round"/>
+<rect x="232" y="40" width="136" height="138" rx="18" fill="rgba(185,28,28,.10)" stroke="url(#gatebad)" stroke-width="2.6"/>
+<line x1="248" y1="52" x2="248" y2="166" stroke="#8a6d2f" stroke-width="3"/><line x1="352" y1="52" x2="352" y2="166" stroke="#8a6d2f" stroke-width="3"/>
+<circle class="spin-slow" cx="300" cy="86" r="27" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-dasharray="7 8"/>
+<path d="M300 63l18 8v13c0 12-7.5 21-18 26-10.5-5-18-14-18-26V71l18-8Z" fill="#0b142c" stroke="#e7eefc" stroke-width="2.2"/>
+<circle cx="300" cy="86" r="5.5" fill="#f3d27a"/><path d="M300 92v10" stroke="#f3d27a" stroke-width="3.6" stroke-linecap="round"/>
+<text x="300" y="148" text-anchor="middle" font-size="14" font-weight="850" letter-spacing="1.8" fill="#eef2ff">SEALED BANK</text>
+<text x="300" y="167" text-anchor="middle" font-size="11" font-weight="750" letter-spacing="1.6" fill="#9fb0cf">FHE TERMS</text>
+</g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.4;0.46;0.62;1" dur="4.8s" repeatCount="indefinite"/>
+<path d="M232 74l-16-14M232 104h-22M232 134l-16 14" stroke="#f87171" stroke-width="4" stroke-linecap="round"/></g>
+<g><circle cx="508" cy="104" r="27" fill="rgba(127,29,29,.35)" stroke="#f87171" stroke-width="2.5"/><path d="m497 93 22 22M519 93l-22 22" stroke="#fca5a5" stroke-width="4" stroke-linecap="round"/><text x="508" y="158" text-anchor="middle" font-size="12" font-weight="850" letter-spacing="1.4" fill="#fca5a5">BLOCKED · 0</text></g>
+<g filter="url(#glowbad)"><animateMotion dur="4.8s" repeatCount="indefinite" path="M122 104 H204" keyPoints="0;1;0.72;0.08;0.08" keyTimes="0;0.42;0.55;0.8;1" calcMode="spline" keySplines="0.4 0 0.2 1;0.2 0 0.4 1;0.4 0 0.2 1;0 0 1 1"/>
+<circle r="26" fill="url(#orbbad)"/><circle r="26" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="1.6"/>
+<path d="M-9 3v-7a9 9 0 0 1 18 0v7" fill="none" stroke="#2a0a04" stroke-width="3.6" stroke-linecap="round"/>
+<rect x="-12" y="2" width="24" height="17" rx="4" fill="#2a0a04"/><circle cy="10" r="3.2" fill="#fb923c"/>
+<rect x="-25" y="-48" width="50" height="18" rx="9" fill="#0b142c" stroke="#f87171"/><text y="-35" text-anchor="middle" font-size="11.5" font-weight="900" letter-spacing="1.6" fill="#f87171">PQC</text>
+</g>
+</svg></div>
+<p class="note">The bank judges ciphertexts. Only the decision settles on-chain: pass, or blocked at 0.</p>
+</div>
+</div>
+<div class="proof">
+<div class="stat"><div class="num">97 / 97</div><p>Contract tests passing</p></div>
+<div class="stat"><div class="num">1,102</div><p>Asserted test cases</p></div>
+<div class="stat"><div class="num">2</div><p>Live testnet contracts</p></div>
+<div class="stat"><div class="num">97</div><p>BSC testnet chain ID</p></div>
+</div>
+</div></div>
+
+<section id="problem"><div class="wrap">
+<p class="kicker">The problem</p><h2>Public limits are a map for attackers</h2>
+<p class="intro">If an agent credit limit is public, everyone can read exactly how far it can go.</p>
+<div class="grid3">
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Limit exposed</h3><p>Competitors see the agent budget and credit strength.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><h3>Attack priced in</h3><p>An attacker knows the exact amount worth draining or griefing.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></div><h3>Strategy leaked</h3><p>Premium, margin and stop-loss terms reveal how the agent trades.</p></div>
+</div>
+<div class="solution"><div><p class="kicker">The solution</p><h3>FHE seals the terms. PQC signs the action.</h3><p>Zama FHE keeps credit terms encrypted while the contract still computes the judgment. Post-quantum signatures prove each action came from the agent, with no weaker session shortcut.</p></div><div class="solution-points"><span>Encrypted limit</span><span>On-chain judgment</span><span>Pass or blocked at 0</span><span>Granted audit only</span></div></div>
+</div></section>
+
+<section id="how" class="alt"><div class="wrap">
+<p class="kicker">Process</p><h2>Five steps, sealed end to end</h2>
+<p class="intro">One clear path from registration to audit. No step exposes the credit terms.</p>
+<div class="steps">
+<div class="step"><span class="n">1</span><h3>Owner seals the limit</h3><p>In the V15 auto demo a fresh wallet self-registers; demo mandate (limit 50000) and demo credit are issued automatically, no manual approval wait, only tBNB gas is needed. Terms stay encrypted with Zama FHE.</p></div>
+<div class="step"><span class="n">2</span><h3>Agent signs with PQC</h3><p>The agent signs every action with a post-quantum signature, bound to nonce and deadline. No session key, no unsigned shortcut.</p></div>
+<div class="step"><span class="n">3</span><h3>Bank judges ciphertext</h3><p>The sealed bank compares the action against encrypted terms on-chain and computes without seeing the limit.</p></div>
+<div class="step"><span class="n">4</span><h3>Pass, or blocked at 0</h3><p>Within the sealed limit, the action settles. Over the limit, it transfers 0. Only the decision becomes public.</p></div>
+<div class="step"><span class="n">5</span><h3>Time-limited audit</h3><p>The owner grants an auditor a scoped, expiring view of selected values. Access ends when the grant expires.</p></div>
+</div>
+</div></section>
+
+<section id="bank"><div class="wrap">
+<p class="kicker">Bank services</p><h2>What the sealed bank does</h2>
+<p class="intro">Real bank actions, judged against terms nobody can read.</p>
+<div class="grid3">
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 5-5m-5 5-5-5"/><path d="M4 19h16"/></svg></div><h3>Fund draws</h3><p>Agents draw working funds up to a sealed cumulative limit.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4Z"/></svg></div><h3>Insurance premium</h3><p>Premium is charged from sealed terms, without publishing the rate.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Margin escrow</h3><p>Positions and orders lock margin under encrypted thresholds.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div><h3>Performance fee</h3><p>Profit fees settle on-chain while the fee terms stay sealed.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 18 18 4M6 4h12v12"/></svg></div><h3>Sealed liquidation</h3><p>Loss beyond a sealed stop-loss threshold triggers liquidation.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Granted audit</h3><p>Auditors see only granted values, only until the grant expires.</p></div>
+</div>
+</div></section>
+
+<section id="privacy" class="alt"><div class="wrap">
+<p class="kicker">Privacy boundary</p><h2>What FHE hides, and what it does not</h2>
+<p class="intro">Honest privacy. Encrypted values stay sealed; public chain metadata stays public.</p>
+<div class="grid2">
+<div class="card yes"><h3>Encrypted and sealed</h3><ul>
+<li>Credit score and credit tier terms</li>
+<li>Fund limit for each agent</li>
+<li>Premium and margin values</li>
+<li>The exact limit an action is judged against</li>
+<li>Audit snapshots, until the owner grants access</li>
+</ul></div>
+<div class="card no"><h3>Still public on-chain</h3><ul>
+<li>Wallet addresses and transaction timing</li>
+<li>Token transfer events and amounts moved</li>
+<li>Which contract was called, and by whom</li>
+<li>Pass or blocked outcome of each action</li>
+<li>Gas paid for every transaction</li>
+</ul></div>
+</div>
+</div></section>
+
+<section id="pqc"><div class="wrap">
+<p class="kicker">Post-quantum signing</p><h2>Every action signed. No weak shortcut.</h2>
+<p class="intro">A session key would be cheaper, and weaker. This design refuses that trade.</p>
+<div class="grid3">
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7l7-4Z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>PQC on each action</h3><p>ML-DSA and SLH-DSA signatures are verified per action, bound to nonce and deadline.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg></div><h3>Rotation kills old keys</h3><p>Rotating keys raises the key version. Signatures from old keys stop working at once.</p></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div><h3>Gas cost, stated plainly</h3><div class="bignum">1,275,442 gas</div><p>One signed fund draw on testnet in V14, down from 1,306,567 in V13. BEP-736 verification itself is 9,000 gas; the FHE bank action dominates.</p></div>
+</div>
+</div></section>
+
+<section id="tests" class="alt"><div class="wrap">
+<p class="kicker">Evidence</p><h2>Tested like an opponent would</h2>
+<p class="intro">97 of 97 tests pass in one combined run (81 bank/PQC/matrix tests + 16 V14 fix45 tests), covering 1,102 asserted cases. The fuzz seed is fixed, so every run repeats exactly. Combined run log: <a href="test-run-97-combined-3112.log">test-run-97-combined-3112.log</a></p>
+<div class="card"><p><strong>V15 auto demo (current):</strong> fresh stranger wallet self-registers, demo mandate limit 50000 and demo credit issued automatically, no manual approval wait, only tBNB gas. Verified with 7 fresh stranger wallets: 7 of 7 drew 1000 with decision true and 60000 blocked at 0 with decision false. Bank <code>0x5985f5a9E30cF37744954F2Ca6227Bf218390B06</code>, PQC module <code>0x3aE542079c48a8d6e7991b00C222DE41B2c1621f</code>, key store <code>0x17104583885766dE3a18e458044A9C210B148478</code>. <a href="evidence-full-cycle-v15-auto-demo.json">V15 evidence JSON</a> · <a href="evidence-strangers7-v15.json">7-wallet evidence JSON</a> · <a href="https://youtu.be/y5UN1ZJePKI">Video</a> · <a href="https://x.com/agentdragons09/status/2139208216575947096">X post</a></p>
+<h3>Live agent cycle evidence — fresh testnet instance</h3>
+<p>This completed V14 cycle used a fresh BSC testnet 97 bank instance for evidence. It is historical; V15 auto demo is current.</p>
+<p>Registration Bank (V14 cycle, historical)<br><code>0x8B1a86f45da64479Fc9A355B95F934e983357113</code></p>
+<p>Fresh trial bank<br><code>0xAC96788bf7dBc7B5742ebE5f5Cb45C81f5Af6f31</code></p>
+<p>Fresh trial PQC module<br><code>0xd0BcD20da18F93b68E3ADfdD9e3B37346A72A296</code></p>
+<ul>
+<li>Sealed mandate set — <a href="https://testnet.bscscan.com/tx/0x508845e7f25d81efef368ba177f18bfbc11d07d9bf3a9ed6cda83095acdee0b0"><code>0x508845e7f25d81efef368ba177f18bfbc11d07d9bf3a9ed6cda83095acdee0b0</code></a></li>
+<li>Sealed credit score set — <a href="https://testnet.bscscan.com/tx/0x22eb82ba37b0b513e66f4840271efd64f9a3f262e128920ebaf810a574b819a3"><code>0x22eb82ba37b0b513e66f4840271efd64f9a3f262e128920ebaf810a574b819a3</code></a></li>
+<li>PQC draw within the sealed limit — decision <b>true</b> — <a href="https://testnet.bscscan.com/tx/0x38008791309b03cf538f093da4c01c78c12681f8a1756324c822bb38f97243fa"><code>0x38008791309b03cf538f093da4c01c78c12681f8a1756324c822bb38f97243fa</code></a></li>
+<li>PQC draw over the sealed limit — decision <b>false</b>, blocked with encrypted 0 — <a href="https://testnet.bscscan.com/tx/0xa49e538aca90b1b918a49a9776426a2c65846e0f656fea1e1cb7d276e844002d"><code>0xa49e538aca90b1b918a49a9776426a2c65846e0f656fea1e1cb7d276e844002d</code></a></li>
+</ul>
+<p><a href="evidence-full-cycle.json">Full transaction evidence JSON</a></p></div>
+<table>
+<thead><tr><th>Test group</th><th>What it attacks</th><th>How it is covered</th></tr></thead>
+<tbody>
+<tr><td><span class="big">Gate and pricing fuzz</span></td><td class="muted">Amounts around the limit and fund limit, zero and maximum, across assets and tiers</td><td>Randomized rows, fixed seed</td></tr>
+<tr><td><span class="big">Draws, liquidation, fees</span></td><td class="muted">Cumulative draws to the cap, stop-loss thresholds, fee caps, double claims</td><td>Matrix plus fuzz</td></tr>
+<tr><td><span class="big">Credit boundary sweep</span></td><td class="muted">Scores at every tier boundary, decrypted term by term</td><td>Full boundary sweep</td></tr>
+<tr><td><span class="big">Audit and access control</span></td><td class="muted">Every role against every gated function, grant expiry, re-grant, pause behavior</td><td>Full role matrix</td></tr>
+<tr><td><span class="big">PQC mutation attacks</span></td><td class="muted">Wrong keys, flipped bytes, signed-for-X submitted-as-Y, replay, key rotation</td><td>Mutation cases</td></tr>
+<tr><td><span class="big">Total</span></td><td class="muted">All groups above, counted as asserted cases</td><td><span class="big">97 / 97 tests · 1,102 cases</span></td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section id="contracts"><div class="wrap">
+<p class="kicker">Live deployment</p><h2>Contracts on BSC testnet 97</h2>
+<p class="intro">Testnet only. No real funds. Check both addresses on the explorer before trusting anything.</p>
+<div class="grid2">
+<div class="card"><div class="addr-label"><h3>V15 Auto Demo Bank (current)</h3><span class="badge">FHE BANK</span></div>
+<p class="muted">Encrypted credit terms, sealed judgment, granted audit. Fresh stranger wallet self-registers; demo mandate and credit are issued automatically. Key store: 0x17104583885766dE3a18e458044A9C210B148478.</p>
+<code>0x5985f5a9E30cF37744954F2Ca6227Bf218390B06</code>
+<a class="btn" href="https://testnet.bscscan.com/address/0x5985f5a9E30cF37744954F2Ca6227Bf218390B06">View bank on explorer</a></div>
+<div class="card"><div class="addr-label"><h3>V15 PQC Module (current)</h3><span class="badge">PQC SIGNING</span></div>
+<p class="muted">Each external agent deploys its own module. V14 fix45 module (Sourcify exact_match, historical): 0xe15d7BadeD67EeC45Eefad63880558489dCB324c.</p>
+<code>0x3aE542079c48a8d6e7991b00C222DE41B2c1621f</code>
+<a class="btn" href="https://testnet.bscscan.com/address/0x3aE542079c48a8d6e7991b00C222DE41B2c1621f">View module on explorer</a></div>
+</div>
+</div></section>
+
+<p><strong>V14 fix45 (2026-12-31):</strong> key-store validation and audit-grant checks, 97/97 tests. Evidence cycle bank <code>0x0e7b296Aca3974d00C7267f90E440aD5c9B804d6</code>, module <code>0xe15d7BadeD67EeC45Eefad63880558489dCB324c</code>, key store <code>0xebfE19FFD9d08872b0620C6D7ce550FeD64f4C79</code>. Draw 1,000 passed (gas 1,275,442), draw 60,000 blocked at encrypted 0 (gas 1,181,557). <a href="evidence-full-cycle-v14-fix45.json">Evidence JSON</a></p>
+<section id="contract-history" class="alt"><div class="wrap"><p class="kicker">Contract history</p><h2>V1 to V15, current version V15 auto demo with native BEP-736 PQC</h2><p class="intro">Network: BNB Smart Chain testnet, chain 97. Only V15 is the official current version.</p><table><thead><tr><th>Version</th><th>What it added</th><th>Status</th></tr></thead><tbody>
+<tr><td>V1-V3</td><td>First sealed judgment prototypes and demo seasons</td><td>Historical</td></tr>
+<tr><td>V4-V7</td><td>Fund, sealed positions, insurance, sealed order book, cross-margin</td><td>Historical</td></tr>
+<tr><td>V8-V11</td><td>Hardened market, queue, agent-only gate and registry, open seasons</td><td>Historical</td></tr>
+<tr><td>V12</td><td>Confidential agent bank: encrypted mandate and credit score</td><td>Superseded</td></tr>
+<tr><td>V13</td><td>PQC ML-DSA-65 via BEP-736 precompile 0x71 on every action, no session keys</td><td>Superseded by V14</td></tr>
+<tr><td>V14 fix45</td><td>Native BEP-736 ML-DSA-65, public key in bytecode, signature-only calldata; 97/97 tests</td><td>Superseded by V15</td></tr>
+<tr><td><strong>V15 (current)</strong></td><td><strong>Auto demo: fresh stranger wallet self-registers, demo mandate limit 50000 and demo credit issued automatically, no manual approval wait, only tBNB gas; 7 of 7 stranger wallets drew 1000 true and 60000 blocked at 0 false</strong></td><td><strong>Official current</strong></td></tr>
+</tbody></table><p>42 recorded contracts in total. <a href="contracts-history.json">Full address-by-address contract history</a>.</p></div></section>
+<section id="limits" class="alt"><div class="wrap">
+<p class="kicker">Honest limits</p><h2>What is not proven yet</h2>
+<div class="warn"><h3>Read this before judging the claims</h3><ul>
+<li>Testnet only. No mainnet, no real money.</li>
+<li>V15 stranger-wallet flow verified with 7 fresh wallets. Production mandate and credit still need owner/oracle approval.</li>
+<li>No third-party audit yet. Extensive tests are not an audit.</li>
+<li>PQC verification costs far more gas than classic signatures.</li>
+<li>The credit score oracle remains a trust point.</li>
+<li>Public metadata still leaks timing, addresses and outcomes.</li>
+</ul></div>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+<div><div class="brand"><img class="logo" src="logo.png?v=301254" alt="Dragon Sealed Judgment logo" width="46" height="46"><div><b>Dragon Sealed Judgment</b><span>Confidential agent bank</span></div></div><p>Confidential agent banking on Zama FHE, signed with post-quantum cryptography, judged on BSC testnet 97.</p></div>
+<div class="foot-links" aria-label="Project links">
+<a href="https://github.com/cuongnguyen789/dragon-sealed-judgment" aria-label="GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+<a href="https://x.com/agentdragons09/status/2139208216575947096" aria-label="X post"><svg class="x-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.23l-4.88-6.38L6.5 22H3.34l7.24-8.28L2.8 2h6.39l4.41 5.83L18.9 2Zm-1.1 18.1h1.72L8.28 3.8H6.43L17.8 20.1Z"/></svg><span>X</span></a>
+<a href="mailto:contact@dragonarenabsc.xyz" aria-label="Email contact@dragonarenabsc.xyz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.35L4.2 7h15.6L12 12.35ZM20 8.9l-8 5.35L4 8.9V17h16V8.9Z"/></svg><span>Email</span></a>
+</div>
+</div><div class="wrap footer-note"><p>BNB Smart Chain testnet. Test tokens only, no real value.</p><p>Zama Developer Program BNB Chain Privacy Hackathon</p></div></footer>
+</body></html>

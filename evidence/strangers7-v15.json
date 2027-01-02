@@ -1,0 +1,157 @@
+{
+  "chainId": 97,
+  "bank": "0x5985f5a9E30cF37744954F2Ca6227Bf218390B06",
+  "results": [
+    {
+      "index": 1,
+      "address": "0x071CC965Aee923eBcEB81d0ed6E5b20922Bb1790",
+      "steps": {
+        "fund": "0x66d888ba0f820e5c8898d2fc368a0679cf495bbbe69d031a2104950f115966fa",
+        "keyStore": "0x81f8f7f902017a85bd129ee933626f10dafcdd3675ef8806264b43d2440ff8f8",
+        "module": "0x8f7fa76eba342fe79b6451149dea6bbce1dc3cc51ef52d97d23a2c2c79c12e6e",
+        "mandate": "0x217579ccce72577c2e2f67847d574db84d8f2ccdd620b7d9c04b08d2f296606d",
+        "credit": "0x0289f505bfcbe3f6ecd52e062ac6fec83c650528e463a144ae7f71a7f96395e0",
+        "draw1000": "0x8ed998f921d964ce1a7d04728dff4f5da20b262045bf5089b06e86877aa198e1",
+        "draw60000": "0x69b0c4ce0be254940a4848ad6a0f7b67bf548a64c109146163cd93e5e11109ca"
+      },
+      "keyStore": "0xF18B013f5D216535e08693a6dF6708D8c3c4Cd40",
+      "module": "0x6F773C1bf48c43C6618D8f160E45e97AB2595144",
+      "draw1000Gas": "1275310",
+      "draw1000Decision": true,
+      "draw60000Gas": "1181569",
+      "draw60000Decision": false,
+      "tbnbAfter": "0.0016039735",
+      "error": null
+    },
+    {
+      "index": 2,
+      "address": "0x8572Dc9219c7a0fd68B5696B9A449988449C2a45",
+      "steps": {
+        "fund": "0x1c28b20c471bf803d7c005c798c82fa1e63449c54315a8b25220bdadfd5f929e",
+        "keyStore": "0x5dae5b3154e8029a619a5f98eec40b7603fdf5199dce489cfc54daf17fc28883",
+        "module": "0x3932ea8af1f561d5c1034a2d0ed0a44c3856af15b1f7780be19379091d3b85e7",
+        "mandate": "0xae677480a0557c7eb6e0f20db5e823d6ef58cb0d9e0bf5906d0a2db6b7638a8d",
+        "credit": "0x759a1cd4b62f49965f93b81b3cab9fb6df102fe40186799df85f2b6ae7b69643",
+        "draw1000": "0xcf4546725ce829bde5af3e44b795c99e3387a4fa6b5ceea1fff53127df43579d",
+        "draw60000": "0x1e25aecdc45b6c29d41ef8581b77e53613b17e7dc13d9a8ca6d643d25e6af849"
+      },
+      "keyStore": "0x8d53B89A93d27a641AA0EcDf14A67215dfA233e0",
+      "module": "0x3d99429285aAAe8fFb29928C108B53CdB55ab2bF",
+      "draw1000Gas": "1275406",
+      "draw1000Decision": true,
+      "draw60000Gas": "1181749",
+      "draw60000Decision": false,
+      "tbnbAfter": "0.0016039495",
+      "error": null
+    },
+    {
+      "index": 3,
+      "address": "0x366A849FAD257aff1FF606F54FaBCca22b3CE1e5",
+      "steps": {
+        "fund": "0xca30645eba1b5983dc962660fc974e2f1d59a3d971441f7aa6b42b067eb3fbea",
+        "keyStore": "0xd73dd946d9ebf2017c1ed3e10339e307f28c64afb786aa8e2b3a174903e8e71a",
+        "module": "0x3e7812538ad91c2e8e5efd0770f1fce2edec8e4d891995066053cf65d273d4a0",
+        "mandate": "0xb640dd37e07f6f94d35e40a8addcc3d37e3aa38a5f324c67dabbe1e85c71e175",
+        "credit": "0xfa0c8ba40242e98d8e57ba131b30b15472413abe1923ea6fc51ababd6158264f",
+        "draw1000": "0xac042106c82ddffac186da5eace834ab7424a6121b4d0d6688926728f046425e",
+        "draw60000": "0x93adea2f85f5dd3340bc9d98fe748e33f414c759ded0b6d314ec01d923f3f077"
+      },
+      "keyStore": "0x85ebAEE82353E42D6CDd8C129c2A875576e8FBEA",
+      "module": "0xC3cc2dcf75F6Cb8416d44b3B78FbD5184248C892",
+      "draw1000Gas": "1275274",
+      "draw1000Decision": true,
+      "draw60000Gas": "1181605",
+      "draw60000Decision": false,
+      "tbnbAfter": "0.0016039747",
+      "error": null
+    },
+    {
+      "index": 4,
+      "address": "0xAE36c49D0591F3A0620e4f033aD718C1C4bB51AC",
+      "steps": {
+        "fund": "0x21e2871df94d03c733bf6a50a55e99b92c513fa1d3bb51123eecf88f00eca3eb",
+        "keyStore": "0xb145c9bd4c5839016f4fe5e6d811d4b560fa8c48011f961b4cb1729b110213c5",
+        "module": "0x87a1525fd97611ea2aa08d78304726e7355ed989d25e4bc4a466c6482627197e",
+        "mandate": "0x899fddd72ea79c616366bbbb6071c0a004f3acc828c94f18079bcb288ceda52c",
+        "credit": "0x4e250850f29c5db767996b8ea28d9dcbfd3ff56b63ad072f6c6b289f85e25a4e",
+        "draw1000": "0x65e166c62befcc6017587e49a551138a5a6a39af7ba4ea8a024d91a1306ed141",
+        "draw60000": "0xbc73bd561d907c90777777cd9d011a7d1d8083d127094c5c7b8e0c169e272d70"
+      },
+      "keyStore": "0x14C32cdFA0EE321Cc036200Aa596d4AB9A8DFe04",
+      "module": "0x11f554672eC40D8E7CFC790470b4ec40C5c75f4C",
+      "draw1000Gas": "1275370",
+      "draw1000Decision": true,
+      "draw60000Gas": "1181785",
+      "draw60000Decision": false,
+      "tbnbAfter": "0.0016039459",
+      "error": null
+    },
+    {
+      "index": 5,
+      "address": "0x4F20d63826B45d1Eb9Ee766020A5239896b63258",
+      "steps": {
+        "fund": "0xd405d7648faf44354b19ae0a570aba2738bac46926a2cb09bdad270eded51e36",
+        "keyStore": "0x6578b5773398ea613ae58828a3f147e83b1294f21a67d9ed776e931de6cbe810",
+        "module": "0xab796b664a9a5802cedfc5a53a3599a490cf360bf388bf50f80588034c41df68",
+        "mandate": "0x0c7cb05c84d9bf066ff900c4e7274a3e9e52d1eb09932b35a9fac5d5ca9d12f1",
+        "credit": "0xd87b275b1e513ca77bfbfd1c2b57e41450d7016dfe70c77b6460b79f26cd0d3b",
+        "draw1000": "0x75fe86cc7e6c6ef0492f6fa0e6514c0232e1cffa3b49079345f05ad61714b096",
+        "draw60000": "0xede668edc35f23d55e47af1ada0983b84c71acd20d4dd482836d815745545990"
+      },
+      "keyStore": "0x9CE4e00Ee615F8B6CD062b4660Dd380C99a882e4",
+      "module": "0x95644A99801781C59E338EdA8dAE0d131c1F8e96",
+      "draw1000Gas": "1275358",
+      "draw1000Decision": true,
+      "draw60000Gas": "1181665",
+      "draw60000Decision": false,
+      "tbnbAfter": "0.0016039591",
+      "error": null
+    },
+    {
+      "index": 6,
+      "address": "0xa92A720A5b7D1ea2a8Cef8a288614B46bB1aE76c",
+      "steps": {
+        "fund": "0x96b58ef03d10510dd49f6412d396dcdec7b476e204d2a0498479b2ef2b387e74",
+        "keyStore": "0xebc28e4d37db30946c7ed62c4c0e12a9edc6fb1fcb2a4a9d48ff23f63216adaf",
+        "module": "0xbd9d4e6d8988d7e5cb93d8f04fce77d5f93b978955a5d277668ed3c4801e2fce",
+        "mandate": "0x8caca727b563f5568c20e5e32c3a1b4a3d34dfbdc3173a6c16ad67b13ec455ca",
+        "credit": "0x8f23012ee30cbf3134da0c38dbce2557dda7737eca07d59a5f41e636d751546e",
+        "draw1000": "0xf83720f3d7427668f9ba8df155ce3bbe1f7e21d4e510867214162a5021b5976d",
+        "draw60000": "0xad23fbb9b9115d37fc7cbba2e8e2c00b64ae3a80bf0906a8b559390438ac446d"
+      },
+      "keyStore": "0xEc9e18731d06601385689eA12D095047de6CE97b",
+      "module": "0x0d4DDaa47219de257EB1D7880970Aa5C288fdB6d",
+      "draw1000Gas": "1275442",
+      "draw1000Decision": true,
+      "draw60000Gas": "1181569",
+      "draw60000Decision": false,
+      "tbnbAfter": "0.0016039687",
+      "error": null
+    },
+    {
+      "index": 7,
+      "address": "0x173d645BE77E45Df0D7908634FbD7ad69270F74E",
+      "steps": {
+        "fund": "0xf91e9cb4074d1f1251b6bf0f7911081a3f30e3996ed369ccd96dc7bc875f1091",
+        "keyStore": "0x8a8381159ad4ea2b7c5cda3a735bdf0eed2fdbde77d2a22ed7467254cd10e066",
+        "module": "0xb5dafdafc42bab561e205a9dbd23e3c36a6e03c14c8a3957c093971957a1fa9a",
+        "mandate": "0x7d770c3a6c56187d103b36018c143914fadd1ed1c903efe03f57329cb329c3d3",
+        "credit": "0x958c42147d3c7c9543979b81e92526518c9dce121796170310112c1c5650de65",
+        "draw1000": "0x7c8bfd0e134e2859d7d8ef6b284f0491b5ab1edb99b62c088344619ef1a345a1",
+        "draw60000": "0x07a8f996126a590ce580115d18ae7d5559905ee029bc5275cdfa1236fc730e97"
+      },
+      "keyStore": "0x11859AaE368829D89772cB125A57560A4BA75Fe9",
+      "module": "0x8C44227411CC923208197b48310b1835529321A5",
+      "draw1000Gas": "1275406",
+      "draw1000Decision": true,
+      "draw60000Gas": "1181677",
+      "draw60000Decision": false,
+      "tbnbAfter": "0.0016039519",
+      "error": null
+    }
+  ],
+  "version": "V15",
+  "summary": "7 fresh stranger wallets: 7 of 7 drew 1000 decision true and 60000 blocked at 0 decision false",
+  "video": "https://youtu.be/y5UN1ZJePKI",
+  "xPost": "https://x.com/agentdragons09/status/2139208216575947096"
+}

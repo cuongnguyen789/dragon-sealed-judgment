@@ -1,0 +1,265 @@
+{
+  "project": "Dragon Sealed Judgment",
+  "network": "BNB Smart Chain testnet",
+  "chainId": 97,
+  "note": "Complete recorded contract history V1 to V15. Current V15 auto demo on BSC testnet 97: a fresh stranger wallet self-registers, demo mandate (limit 50000) and demo credit score are issued automatically with no manual approval wait, only tBNB gas is needed. Verified with 7 fresh stranger wallets: 7 of 7 drew 1000 with decision true and 60000 blocked at 0 with decision false. Native BEP-736 ML-DSA-65, public key in bytecode, signature-only calldata, no session keys. 97/97 tests. 42 recorded contracts. Test tokens only.",
+  "contracts": [
+    {
+      "version": "Prototype (first recorded)",
+      "role": "Sealed judgment prototype",
+      "address": "0x502dA3B6749D1EEA6f717Ae39AEEc4d08bC5580B",
+      "status": "Historical"
+    },
+    {
+      "version": "Early demo",
+      "role": "Demo season",
+      "address": "0x9517CC5095A9EfD166134c8c83a0b6c5C169395b",
+      "status": "Historical"
+    },
+    {
+      "version": "Early live web",
+      "role": "Live judgment contract",
+      "address": "0x8c84C8947D2aFF722B88393a5b0C1CD1A5614554",
+      "status": "Historical"
+    },
+    {
+      "version": "V3",
+      "role": "Demo season",
+      "address": "0x66C74Cf49fc7800316e2000323a43886A86Ff865",
+      "status": "Historical"
+    },
+    {
+      "version": "V3",
+      "role": "Live web judgment",
+      "address": "0x5712C9FBf0f887497D2952EF46EE1d268B409c2f",
+      "status": "Historical"
+    },
+    {
+      "version": "V3-V11",
+      "role": "cSUSD confidential mock token",
+      "address": "0xe9Ea7376CBf201353d8444307413777544a17a1C",
+      "status": "Historical shared token"
+    },
+    {
+      "version": "External dependency",
+      "role": "Chainlink BNB/USD feed",
+      "address": "0x2514895c72f50D8bd4B4F9b1110F0D6bD2c97526",
+      "status": "External feed"
+    },
+    {
+      "version": "V4",
+      "role": "Sealed judgment",
+      "address": "0x62d3449887124746eF6314608f6dd08bfD9bCe97",
+      "status": "Historical"
+    },
+    {
+      "version": "V5",
+      "role": "Judgment, fund and sealed positions",
+      "address": "0xD818476E8f837b0D87CB6aC85efAB1a923FA174f",
+      "status": "Historical"
+    },
+    {
+      "version": "V5 season 2",
+      "role": "Sealed judgment season instance",
+      "address": "0x053aAd1D13A89C75281a06aCB9034A7B5cC7d4E8",
+      "status": "Historical"
+    },
+    {
+      "version": "V6",
+      "role": "Insurance, sealed order book, cross-margin and funding",
+      "address": "0xDB668fFDE1D7962E6f5fDe27f6602b68C8d8Ba82",
+      "status": "Historical"
+    },
+    {
+      "version": "V7",
+      "role": "Order book with price-time priority and partial fills",
+      "address": "0xb8b74DA4c894fAF90BBc10AE91E5a5f45DCfDA27",
+      "status": "Historical"
+    },
+    {
+      "version": "External dependency",
+      "role": "ETH/USD candidate feed (official source not verified)",
+      "address": "0x143db3CEEfbdfe5631aDD3E50f7614B6ba708BA7",
+      "status": "Candidate feed, not verified as official"
+    },
+    {
+      "version": "V8",
+      "role": "Hardened sealed market",
+      "address": "0x81658E9C745AA40F19853618eecA2d1CA170934e",
+      "status": "Historical"
+    },
+    {
+      "version": "V9",
+      "role": "Queue-64 sealed market",
+      "address": "0x0a5d340da2968ec004d99793C05f36d30A22cfaF",
+      "status": "Historical"
+    },
+    {
+      "version": "V10",
+      "role": "Agent-only gate and registry",
+      "address": "0x130dE654a291A3333b343BFefc793C0B2c757c00",
+      "status": "Historical registry reused by V11"
+    },
+    {
+      "version": "V11 season 1",
+      "role": "Judgment, fund and sealed positions",
+      "address": "0xD617011D73682A3d6e2d427b68E028C6dBf01ce0",
+      "status": "Historical"
+    },
+    {
+      "version": "V11 season 1",
+      "role": "Insurance",
+      "address": "0x675317e29Ae0a37df2E8014e83e1c67d2283b630",
+      "status": "Historical"
+    },
+    {
+      "version": "V11 season 2",
+      "role": "Judgment, fund and sealed positions",
+      "address": "0xa4D7614179AF0A84Aa8239938C60Ace9162ADF68",
+      "status": "Historical"
+    },
+    {
+      "version": "V11 season 2",
+      "role": "Insurance",
+      "address": "0x02ca21fA2ED5534D96E8c7Fa9c7b4b9Cf11760Cb",
+      "status": "Historical"
+    },
+    {
+      "version": "V11 open",
+      "role": "Judgment",
+      "address": "0xC66F63eFE2330AFFfc8cF7FAE1e0c2FD35777867",
+      "status": "Historical open version"
+    },
+    {
+      "version": "V11 open",
+      "role": "Insurance",
+      "address": "0xcBC4FF22522BA237c3982C0207882B040e87563A",
+      "status": "Historical open version"
+    },
+    {
+      "version": "V11 open",
+      "role": "Order book and agent registry",
+      "address": "0x22E4DdBcBe2793177BdAA32758495154e28aABEd",
+      "status": "Historical open version"
+    },
+    {
+      "version": "V12 initial",
+      "role": "Confidential agent bank",
+      "address": "0x864c62B66526CE054C59D2f9E7B68c22799da969",
+      "status": "Superseded; recorded in project pack, independent on-chain verification not confirmed in project record"
+    },
+    {
+      "version": "V12 initial",
+      "role": "Confidential mock token",
+      "address": "0x7c7eCaeeb5e7AD04213c08E58facF618B286431b",
+      "status": "Superseded; recorded in project pack, independent on-chain verification not confirmed in project record"
+    },
+    {
+      "version": "V13",
+      "role": "Official confidential agent bank",
+      "address": "0x8B1a86f45da64479Fc9A355B95F934e983357113",
+      "status": "Superseded by V14"
+    },
+    {
+      "version": "V13",
+      "role": "cUSDCMock confidential token",
+      "address": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+      "status": "Superseded by V14"
+    },
+    {
+      "version": "V13",
+      "role": "USDCMock underlying token",
+      "address": "0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC",
+      "status": "Superseded by V14"
+    },
+    {
+      "version": "V13",
+      "role": "Reference PQC agent module",
+      "address": "0x591e8B3A22d504456491B39E38a52133075Ae132",
+      "status": "Official reference; each agent deploys its own module"
+    },
+    {
+      "version": "V13 role",
+      "role": "Mandate owner wallet (not a contract)",
+      "address": "0xA6cc8C1Ba9476264733e3eFE301FBFEEd3e2C7ae",
+      "status": "Current role"
+    },
+    {
+      "version": "V13 role",
+      "role": "Credit score oracle wallet (not a contract)",
+      "address": "0xe661ee7219873b886890aF68745496FcF7e6a16c",
+      "status": "Current role"
+    },
+    {
+      "version": "Live agent-cycle trial",
+      "role": "Fresh trial bank",
+      "address": "0xAC96788bf7dBc7B5742ebE5f5Cb45C81f5Af6f31",
+      "status": "Trial evidence instance, not official Bank v13"
+    },
+    {
+      "version": "Live agent-cycle trial",
+      "role": "Fresh trial PQC module",
+      "address": "0xd0BcD20da18F93b68E3ADfdD9e3B37346A72A296",
+      "status": "Trial evidence instance"
+    },
+    {
+      "version": "V14",
+      "name": "DragonSealedBank (V14 cycle)",
+      "address": "0xF4e50D252D0d88263D6D3497101d8C73038865A8",
+      "status": "Superseded by V14 fix45 cycle"
+    },
+    {
+      "version": "V14",
+      "name": "DragonSealedPqcAgentV14",
+      "address": "0x18f091Ca04146af612c6226FcDcbeb902F7375a1",
+      "status": "Superseded by V14 fix45 cycle"
+    },
+    {
+      "version": "V14",
+      "name": "PqcPublicKeyStore",
+      "address": "0x6A699FC76528135Fb0eeCC7c92ecF914ae23eb7A",
+      "status": "Superseded by V14 fix45 cycle"
+    },
+    {
+      "version": "V14 fix45",
+      "name": "DragonSealedBank (fix45 cycle)",
+      "address": "0x0e7b296Aca3974d00C7267f90E440aD5c9B804d6",
+      "status": "Superseded by V15 auto demo"
+    },
+    {
+      "version": "V14 fix45",
+      "name": "DragonSealedPqcAgentV14 (fix45)",
+      "address": "0xe15d7BadeD67EeC45Eefad63880558489dCB324c",
+      "status": "Superseded by V15 auto demo; Sourcify exact_match evidence cycle"
+    },
+    {
+      "version": "V14 fix45",
+      "name": "PqcPublicKeyStore (fix45)",
+      "address": "0xebfE19FFD9d08872b0620C6D7ce550FeD64f4C79",
+      "status": "Superseded by V15 auto demo; Sourcify exact_match evidence cycle"
+    },
+    {
+      "version": "V15",
+      "name": "DragonSealedBank (auto demo)",
+      "address": "0x5985f5a9E30cF37744954F2Ca6227Bf218390B06",
+      "status": "Official current auto-demo bank, BSC testnet 97"
+    },
+    {
+      "version": "V15",
+      "name": "DragonSealedPqcAgentV14 module (auto demo)",
+      "address": "0x3aE542079c48a8d6e7991b00C222DE41B2c1621f",
+      "status": "Official current auto-demo PQC module, BEP-736 ML-DSA-65 at 0x71"
+    },
+    {
+      "version": "V15",
+      "name": "PqcPublicKeyStore (auto demo)",
+      "address": "0x17104583885766dE3a18e458044A9C210B148478",
+      "status": "ML-DSA-65 public key in bytecode"
+    }
+  ],
+  "currentVersion": "V15",
+  "video": "https://youtu.be/y5UN1ZJePKI",
+  "xPost": "https://x.com/agentdragons09/status/2139208216575947096",
+  "evidenceV15": "https://sealed.dragonarenabsc.xyz/evidence-full-cycle-v15-auto-demo.json",
+  "evidenceStrangers7V15": "https://sealed.dragonarenabsc.xyz/evidence-strangers7-v15.json"
+}
